@@ -6,6 +6,7 @@
   <title>Sango Motor's | Ingeniería en Mantenimiento Automotriz</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     html, body { max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
@@ -372,25 +373,30 @@
           </div>
         </form>
 
-        <!-- COMPROBANTE DE CITA AGENDADA (SIN PRECIOS) -->
-        <div id="comprobanteCita" class="hidden bg-emerald-950/60 border border-emerald-500/50 rounded-2xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-emerald-400 font-extrabold text-base">✅ ¡Cita Registrada! Te esperamos en el taller para cotizar</span>
+        <!-- COMPROBANTE DE CITA AGENDADA + PDF + DOBLE NOTIFICACIÓN (TALLER Y CLIENTE) -->
+        <div id="comprobanteCita" class="hidden bg-emerald-950/60 border border-emerald-500/50 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-emerald-400 font-extrabold text-base">✅ ¡Solicitud Registrada y Comprobante PDF Generado!</span>
             <span id="compCodigo" class="text-xs font-mono bg-emerald-900/80 text-emerald-200 px-2.5 py-1 rounded-lg border border-emerald-500/30"></span>
           </div>
           <p id="compResumen" class="text-xs text-slate-200 leading-relaxed"></p>
-          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
             <a id="btnAbrirWhatsapp" href="#" target="_blank" rel="noopener noreferrer"
               class="text-center inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition shadow">
-              📲 Enviar Confirmación de Cita al WhatsApp del Cliente
+              1️⃣ Enviar Solicitud al Taller (0998867578)
             </a>
             <a id="btnNotificarTallerSec" href="#" target="_blank" rel="noopener noreferrer"
-              class="text-center inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold text-xs transition shadow">
-              🔧 Avisar al Taller (0998867578)
+              class="text-center inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs transition shadow">
+              2️⃣ Enviar Comprobante al Cliente
             </a>
+            <button type="button" onclick="descargarPdfCita(ultimaCitaIndex)"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs transition shadow">
+              📥 Descargar Comprobante PDF
+            </button>
             <button type="button" onclick="verOrdenUltima()"
-              class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition">
-              📄 Ver Orden de Cita
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition">
+              👁 Vista Previa / Imprimir
             </button>
           </div>
         </div>
@@ -514,7 +520,8 @@
       <div id="docContenido" class="space-y-3 text-xs leading-relaxed"></div>
       <div class="flex justify-end gap-2 pt-3 border-t border-slate-700 no-print">
         <button onclick="cerrarModalDoc()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 font-semibold text-xs">Cerrar</button>
-        <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-orange-500 text-white font-bold text-xs">🖨 Imprimir / Guardar PDF</button>
+        <button onclick="descargarPdfCita(ultimaCitaIndex)" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">📥 Descargar PDF Directo</button>
+        <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-orange-500 text-white font-bold text-xs">🖨 Imprimir</button>
       </div>
     </div>
   </div>
@@ -595,7 +602,13 @@
     }
 
     // --- VISTA MÓVIL EXCLUSIVA PARA EL CLIENTE (SIN PRECIOS NI FACTURAS) ---
+    let datosClienteMovilActual = null;
+    function descargarPdfDesdeDatosMovil() {
+      if (datosClienteMovilActual) generarPdfComprobanteObj(datosClienteMovilActual);
+    }
+
     function renderVistaSeguimientoMovil(datos) {
+      datosClienteMovilActual = datos;
       document.getElementById('mainNavButtons').classList.add('hidden');
       document.getElementById('badgeSoloCliente').classList.remove('hidden');
       document.getElementById('badgeSoloCliente').classList.add('flex');
@@ -679,11 +692,17 @@
           </div>
         </div>
 
-        <a href="https://wa.me/${WHATSAPP_TALLER_INTL}?text=${encodeURIComponent(`Hola Sango Motor's, consulto por mi orden ${datos.codigo} (Placa ${datos.placa}).`)}"
-          target="_blank" rel="noopener noreferrer"
-          class="block text-center w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow">
-          📲 Escribir al WhatsApp del Taller (${WHATSAPP_TALLER_LOCAL})
-        </a>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="descargarPdfDesdeDatosMovil()"
+            class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs transition shadow">
+            📥 Descargar Comprobante PDF
+          </button>
+          <a href="https://wa.me/${WHATSAPP_TALLER_INTL}?text=${encodeURIComponent(`Hola Sango Motor's, confirmo mi asistencia para la orden ${datos.codigo} (Placa ${datos.placa}) el día ${datos.fecha} a las ${datos.horaIngreso}.`)}"
+            target="_blank" rel="noopener noreferrer"
+            class="block text-center w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow">
+            ✅ Confirmar Asistencia por WhatsApp
+          </a>
+        </div>
       `;
     }
 
@@ -995,7 +1014,20 @@
       const linkClienteCita = obtenerUrlClienteExclusiva(nuevaCita);
       const waClienteCitaIntl = "593" + whatsapp.substring(1);
 
-      // 1) Mensaje principal DIRECTO al WhatsApp del Taller / Jefe de Taller (0998867578) con todos los datos del cliente
+      // Link rápido para que el Jefe de Taller (tú) le responda al cliente confirmando su cita con 1 toque
+      const msgRespuestaConfirmacion = encodeURIComponent(
+        `✅ *CITA CONFIRMADA — SANGO MOTOR'S*\n\n` +
+        `Hola *${nombre}*, confirmamos tu cita en nuestro taller:\n` +
+        `📌 *Orden:* ${codigo} | *Placa:* ${placa}\n` +
+        `🚘 *Vehículo:* ${tipoVehiculo} • ${modelo} (${anio})\n` +
+        `🛠 *Trabajo:* ${especialidadTexto}\n` +
+        `📅 *Día y Hora:* ${fecha} a las ${horaIngreso}\n\n` +
+        `📱 *Revisa tu pase de cita y descarga tu PDF aquí:*\n${linkClienteCita}\n\n` +
+        `¿Confirmas tu asistencia? Responde *SÍ* para reservar tu bahía.`
+      );
+      const linkDirectoConfirmarCliente = `https://wa.me/${waClienteCitaIntl}?text=${msgRespuestaConfirmacion}`;
+
+      // 1) Mensaje principal DIRECTO al WhatsApp del Taller / Jefe de Taller (0998867578)
       const mensajeAlTaller = encodeURIComponent(
         `🚗 *NUEVA SOLICITUD DE CITA — SANGO MOTOR'S*\n\n` +
         `📌 *Orden:* ${codigo}\n` +
@@ -1005,44 +1037,52 @@
         `🔢 *Placa:* ${placa} | *Km:* ${km.toLocaleString()} km\n` +
         `🛠 *Mantenimiento:* ${especialidadTexto}\n` +
         `📝 *Detalle:* ${notas || 'Evaluación y cotización en taller'}\n` +
-        `📅 *Fecha y Hora solicitada:* ${fecha} a las ${horaIngreso}\n\n` +
-        `🔗 *Link de rastreo para el cliente:*\n${linkClienteCita}`
+        `📅 *Día y Hora solicitada:* ${fecha} a las ${horaIngreso}\n\n` +
+        `👉 *Toca aquí para responder y confirmar al cliente:*\n${linkDirectoConfirmarCliente}`
       );
       const urlWhatsappTaller = `https://wa.me/${WHATSAPP_TALLER_INTL}?text=${mensajeAlTaller}`;
 
-      // 2) Enlace secundario de respaldo por si el cliente desea guardar su comprobante en su propio WhatsApp
+      // 2) Mensaje para el WhatsApp del Cliente con confirmación de día/hora + acceso para descargar su PDF
       const mensajeAlCliente = encodeURIComponent(
-        `✅ *COMPROBANTE DE CITA — SANGO MOTOR'S*\n` +
+        `📄 *COMPROBANTE DE CITA — SANGO MOTOR'S*\n\n` +
+        `Hola *${nombre}*, tu solicitud de cita ha sido registrada:\n` +
         `📌 *Orden:* ${codigo} | *Placa:* ${placa}\n` +
         `🚘 *Vehículo:* ${tipoVehiculo} • ${modelo} (${anio})\n` +
-        `🛠 *Mantenimiento:* ${especialidadTexto}\n` +
-        `📅 *Cita:* ${fecha} a las ${horaIngreso}\n` +
-        `📱 *Sigue el estado de tu vehículo aquí:*\n${linkClienteCita}`
+        `🛠 *Servicio:* ${especialidadTexto}\n` +
+        `📅 *Día y Hora solicitada:* ${fecha} a las ${horaIngreso}\n\n` +
+        `📥 *Abre tu pase de cita y descarga tu comprobante PDF aquí:*\n${linkClienteCita}\n\n` +
+        `Por favor confirma si asistirás en la fecha y hora indicada. ¡Te esperamos en Sango Motor's!`
       );
       const urlWhatsappCliente = `https://wa.me/${waClienteCitaIntl}?text=${mensajeAlCliente}`;
 
       document.getElementById('compCodigo').textContent = codigo;
       document.getElementById('compResumen').innerHTML =
-        `¡Listo <strong>${nombre}</strong>! Tu solicitud para tu <strong>${tipoVehiculo} ${modelo} (${placa})</strong> el <strong>${fecha} a las ${horaIngreso}</strong> se está enviando al WhatsApp de <strong>Sango Motor's (${WHATSAPP_TALLER_LOCAL})</strong>.<br>` +
-        `Te esperamos en el taller para revisar físicamente tu vehículo y darte la cotización exacta en persona.`;
+        `¡Listo <strong>${nombre}</strong>! Tu solicitud para el <strong>${fecha} a las ${horaIngreso}</strong> (${tipoVehiculo} ${modelo} • <strong>${placa}</strong>) ya tiene su <strong>Comprobante PDF</strong> listo.<br>` +
+        `1) Se envía la solicitud al WhatsApp de <strong>Sango Motor's (${WHATSAPP_TALLER_LOCAL})</strong>.<br>` +
+        `2) También puedes enviarte/confirmar el comprobante a tu WhatsApp (<strong>${whatsapp}</strong>) o descargar tu PDF.`;
 
       const btnWa = document.getElementById('btnAbrirWhatsapp');
       btnWa.href = urlWhatsappTaller;
-      btnWa.textContent = `📲 Enviar Cita al WhatsApp de Sango Motor's (${WHATSAPP_TALLER_LOCAL})`;
+      btnWa.textContent = `1️⃣ Enviar Solicitud al Taller (${WHATSAPP_TALLER_LOCAL})`;
 
       const btnTallerSec = document.getElementById('btnNotificarTallerSec');
       btnTallerSec.href = urlWhatsappCliente;
-      btnTallerSec.textContent = `📱 Guardar Comprobante en mi WhatsApp (${whatsapp})`;
+      btnTallerSec.textContent = `2️⃣ Enviar Confirmación al Cliente (${whatsapp})`;
 
       const compBox = document.getElementById('comprobanteCita');
       compBox.classList.remove('hidden');
       compBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
+      // Descarga automáticamente el PDF de comprobante de cita al cliente
+      generarPdfComprobanteObj(nuevaCita);
+
       // Abre WhatsApp DIRECTAMENTE hacia tu número de taller (0998867578)
-      const winWa = window.open(urlWhatsappTaller, '_blank');
-      if (!winWa) {
-        window.location.href = urlWhatsappTaller;
-      }
+      setTimeout(() => {
+        const winWa = window.open(urlWhatsappTaller, '_blank');
+        if (!winWa) {
+          window.location.href = urlWhatsappTaller;
+        }
+      }, 450);
     });
 
     function verOrdenUltima() {
@@ -1202,9 +1242,14 @@ ${linkRastreoAdmin}`
                 <div class="font-bold text-white text-sm mt-0.5">${c.placa} — ${c.modelo} (${c.anio})</div>
                 <div class="text-[11px] text-sky-400">${c.tipoVehiculo || 'Vehículo'} • ${Number(c.km).toLocaleString()} km</div>
               </div>
-              <button onclick="verDocumento(${idx})" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[11px] shrink-0">
-                📄 OT
-              </button>
+              <div class="flex gap-1.5 shrink-0">
+                <button onclick="descargarPdfCita(${idx})" class="px-2.5 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-bold text-[11px]">
+                  📥 PDF
+                </button>
+                <button onclick="verDocumento(${idx})" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[11px]">
+                  📄 OT
+                </button>
+              </div>
             </div>
 
             <div class="space-y-1">
@@ -1286,9 +1331,12 @@ ${linkRastreoAdmin}`
                 : `<button onclick="notificarVehiculoListo(${idx}, true)" class="w-full px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">✅ Finalizar y Notificar</button>`
               }
             </td>
-            <td class="py-3 px-2">
+            <td class="py-3 px-2 space-y-1">
+              <button onclick="descargarPdfCita(${idx})" class="block w-full px-2.5 py-1.5 rounded bg-orange-500 hover:bg-orange-600 text-white font-bold">
+                📥 PDF Cita
+              </button>
               <button onclick="verDocumento(${idx})" class="block w-full px-2.5 py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold">
-                📄 Orden OT
+                📄 Ver OT
               </button>
             </td>
           </tr>
@@ -1352,6 +1400,157 @@ ${linkRastreoAdmin}`
       const modal = document.getElementById('modalDoc');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+    }
+
+    // --- GENERACIÓN REAL DE COMPROBANTE PDF DE CITA Y CONFIRMACIÓN DE ASISTENCIA ---
+    function descargarPdfCita(idx) {
+      if (citas[idx]) generarPdfComprobanteObj(citas[idx]);
+    }
+
+    function generarPdfComprobanteObj(c) {
+      if (window.jspdf && window.jspdf.jsPDF) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+        // Encabezado oscuro corporativo Sango Motor's
+        doc.setFillColor(15, 23, 42);
+        doc.rect(0, 0, 210, 36, 'F');
+        doc.setFillColor(249, 115, 22);
+        doc.rect(0, 36, 210, 2.5, 'F');
+
+        doc.setTextColor(249, 115, 22);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(18);
+        doc.text("SANGO MOTOR'S", 16, 16);
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(10);
+        doc.text("INGENIERIA EN MANTENIMIENTO AUTOMOTRIZ • NTE INEN 2204", 16, 23);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(203, 213, 225);
+        doc.text("WhatsApp Taller: 0998867578 • Control de Citas y Recepcion Tecnica", 16, 29);
+
+        // Badge Orden
+        doc.setFillColor(30, 41, 59);
+        doc.roundedRect(148, 10, 46, 18, 3, 3, 'F');
+        doc.setTextColor(249, 115, 22);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.text(c.codigo || 'SM-2026', 171, 18, { align: 'center' });
+        doc.setTextColor(226, 232, 240);
+        doc.setFontSize(8);
+        doc.text("COMPROBANTE DE CITA", 171, 24, { align: 'center' });
+
+        // Título Documento
+        doc.setTextColor(15, 23, 42);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(14);
+        doc.text("PASE DE CITA Y CONFIRMACION DE ASISTENCIA AL TALLER", 16, 50);
+
+        // Caja destacada de Fecha y Hora Solicitada
+        doc.setFillColor(255, 247, 237);
+        doc.setDrawColor(249, 115, 22);
+        doc.roundedRect(16, 55, 178, 22, 3, 3, 'FD');
+        doc.setTextColor(154, 52, 18);
+        doc.setFontSize(9);
+        doc.text("FECHA Y HORA DE ASISTENCIA SOLICITADA POR EL CLIENTE:", 22, 63);
+        doc.setTextColor(15, 23, 42);
+        doc.setFontSize(13);
+        doc.text(`DIA: ${c.fecha || hoyISO}   |   HORA DE INGRESO: ${c.horaIngreso || '10:30'}`, 22, 71);
+
+        // Datos del Cliente y Vehículo
+        let y = 88;
+        doc.setFontSize(11);
+        doc.setTextColor(249, 115, 22);
+        doc.text("1. DATOS DEL PROPIETARIO Y VEHICULO", 16, y);
+        y += 4;
+        doc.setDrawColor(203, 213, 225);
+        doc.line(16, y, 194, y);
+        y += 7;
+
+        const filasDatos = [
+          ["Propietario / Cliente:", c.nombre || "Cliente"],
+          ["Telefono / WhatsApp:", c.whatsapp || "No registrado"],
+          ["Placa Vehicular:", c.placa || "S/P"],
+          ["Tipo de Vehiculo:", c.tipoVehiculo || "Vehiculo"],
+          ["Marca y Modelo:", `${c.modelo || ""} (${c.anio || ""})`],
+          ["Kilometraje Actual:", `${Number(c.km || 0).toLocaleString()} km`],
+          ["Estacion Asignada:", c.bahia ? (String(c.bahia).startsWith('Bah') ? c.bahia : `Bahia ${c.bahia}`) : "Por asignar en recepcion"],
+          ["Estado de la Cita:", c.estado || "Cita Agendada (Por Revisar en Taller)"]
+        ];
+
+        doc.setFontSize(10);
+        filasDatos.forEach(([label, val]) => {
+          doc.setFont('helvetica', 'bold');
+          doc.setTextColor(71, 85, 105);
+          doc.text(label, 18, y);
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(15, 23, 42);
+          doc.text(String(val), 72, y);
+          y += 7;
+        });
+
+        // Mantenimiento Solicitado
+        y += 4;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.setTextColor(249, 115, 22);
+        doc.text("2. MANTENIMIENTO / REVISION SOLICITADA", 16, y);
+        y += 4;
+        doc.line(16, y, 194, y);
+        y += 7;
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(15, 23, 42);
+        const srvLines = doc.splitTextToSize(`Servicio: ${c.especialidad || 'Mantenimiento General'}`, 174);
+        doc.text(srvLines, 18, y);
+        y += srvLines.length * 6;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(51, 65, 85);
+        const notasLines = doc.splitTextToSize(`Detalle / Observacion: ${c.notas || 'Evaluacion fisica y cotizacion en taller'}`, 174);
+        doc.text(notasLines, 18, y);
+        y += notasLines.length * 6 + 6;
+
+        // Nota de Modalidad Presencial (Sin precios adelantados)
+        doc.setFillColor(240, 249, 255);
+        doc.setDrawColor(56, 189, 248);
+        doc.roundedRect(16, y, 178, 22, 3, 3, 'FD');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(3, 105, 161);
+        doc.text("MODALIDAD DE COTIZACION EN TALLER (SIN COBROS ADELANTADOS):", 20, y + 7);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.setTextColor(30, 41, 59);
+        doc.text("Este documento valida tu reserva de turno. El diagnostico fisico y presupuesto exacto se", 20, y + 13);
+        doc.text("entregan directamente en Sango Motor's al recibir tu vehiculo en la fecha y hora acordada.", 20, y + 18);
+
+        // Firmas de Confirmación
+        y += 36;
+        doc.setDrawColor(100, 116, 139);
+        doc.line(22, y, 88, y);
+        doc.line(120, y, 186, y);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.setTextColor(71, 85, 105);
+        doc.text("CONFIRMACION DEL CLIENTE", 55, y + 5, { align: 'center' });
+        doc.text("RECEPCION SANGO MOTOR'S", 153, y + 5, { align: 'center' });
+        doc.setFont('helvetica', 'normal');
+        doc.text(`Asistencia: ${c.fecha || hoyISO} - ${c.horaIngreso || '10:30'}`, 55, y + 10, { align: 'center' });
+        doc.text("Jefe de Taller: Sebastian Sangoquiza", 153, y + 10, { align: 'center' });
+
+        // Pie de página
+        doc.setFontSize(8);
+        doc.setTextColor(148, 163, 184);
+        doc.text("Sango Motor's • Gestion Ambiental Automotriz NTE INEN 2204 • Tel/WhatsApp: 0998867578", 105, 286, { align: 'center' });
+
+        doc.save(`Comprobante_Cita_${c.codigo || 'SM'}_${c.placa || 'Vehiculo'}.pdf`);
+      } else {
+        window.print();
+      }
     }
 
     // --- EXPORTACIÓN REAL A EXCEL (.XLSX) PARA CONTROL DE TALLER E INGENIERÍA ---

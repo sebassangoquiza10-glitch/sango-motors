@@ -47,22 +47,22 @@
         </div>
       </div>
 
-      <!-- BOTONES DE NAVEGACIÓN (SE OCULTAN EN MODO CLIENTE MÓVIL) -->
+      <!-- BOTONES DE NAVEGACIÓN (SE OCULTAN COMPLETAMENTE EN MODO CLIENTE MÓVIL) -->
       <nav id="mainNavButtons" class="flex items-center gap-2 w-full sm:w-auto justify-end">
         <button id="btnNavCliente" onclick="switchView('cliente')"
           class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-orange-500 text-white shadow transition">
           🚗 Portal del Cliente
         </button>
-        <button id="btnNavAdmin" onclick="switchView('admin')"
+        <button id="btnNavAdmin" onclick="solicitarAccesoAdmin()"
           class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-          🛠 Panel Jefe de Taller
+          🔒 Panel Jefe de Taller
         </button>
       </nav>
 
       <!-- BADGE EXCLUSIVO EN MODO SEGUIMIENTO CLIENTE -->
       <div id="badgeSoloCliente" class="hidden items-center gap-2">
         <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-          📱 Rastreo en Vivo • Cliente
+          📱 Rastreo Exclusivo • Cliente
         </span>
       </div>
     </div>
@@ -74,13 +74,9 @@
       <!-- Se llena dinámicamente desde la URL o búsqueda -->
     </div>
 
-    <div class="text-center space-y-3 pt-2">
-      <button type="button" onclick="salirModoSeguimientoMovil()"
-        class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition">
-        📅 Agendar otra cita o consultar otra placa
-      </button>
+    <div class="text-center space-y-2 pt-2">
       <p class="text-[11px] text-slate-500">
-        Sango Motor's • Control Ambiental Certificado NTE INEN 2204
+        Vista privada de seguimiento vehicular • Sango Motor's (NTE INEN 2204)
       </p>
     </div>
   </main>
@@ -98,14 +94,14 @@
           Mantenimiento Automotriz de <span class="text-orange-500">Precisión</span>
         </h2>
         <p class="text-slate-300 text-sm md:text-base leading-relaxed">
-          Agenda tu cita en línea seleccionando <strong>uno o varios mantenimientos simultáneos (más opción Otros)</strong>, con cálculo acumulado de <strong>proforma con repuestos cotidianos</strong>, <strong>tiempo exacto de entrega por hora de ingreso</strong> y seguimiento en tiempo real desde tu celular por WhatsApp.
+          Agenda tu cita en línea seleccionando <strong>uno o varios mantenimientos simultáneos (más opción Otros)</strong>, recibe tu <strong>proforma detallada por WhatsApp para aprobar o rechazar</strong> y sigue el avance de tu vehículo en tiempo real desde tu celular.
         </p>
         <div class="flex flex-col sm:flex-row gap-3 pt-2">
           <a href="#seccionAgendar" class="text-center px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition shadow-lg shadow-orange-500/20">
             📅 Agendar y Cotizar Proforma
           </a>
           <a href="#seccionConsulta" class="text-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 transition">
-            🔍 Consultar Estado por Placa
+            🔍 Consultar Avance por Placa
           </a>
         </div>
       </div>
@@ -388,7 +384,7 @@
 
           <div class="pt-2">
             <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition shadow-lg shadow-orange-500/20">
-              ✅ Confirmar Cita, Proforma y Enviar WhatsApp
+              ✅ Generar Proforma y Enviar a WhatsApp para Aprobación
             </button>
           </div>
         </form>
@@ -396,22 +392,18 @@
         <!-- COMPROBANTE GENERADO -->
         <div id="comprobanteCita" class="hidden bg-emerald-950/50 border border-emerald-500/40 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-emerald-400 font-extrabold text-base">🎉 ¡Cita y Proforma Generadas!</span>
+            <span class="text-emerald-400 font-extrabold text-base">🧾 ¡Proforma Enviada para Aprobación!</span>
             <span id="compCodigo" class="text-xs font-mono bg-emerald-900/80 text-emerald-200 px-2.5 py-1 rounded-lg border border-emerald-500/30"></span>
           </div>
           <p id="compResumen" class="text-xs text-slate-200 leading-relaxed"></p>
           <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
             <a id="btnAbrirWhatsapp" href="#" target="_blank" rel="noopener noreferrer"
               class="text-center inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow">
-              📲 Enviar Link de Rastreo al WhatsApp
+              📲 Abrir Proforma y Link en WhatsApp
             </a>
             <button type="button" onclick="verProformaUltima()"
               class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs transition">
               🧾 Ver / Imprimir Prefactura
-            </button>
-            <button id="btnVerEnAdminComp" type="button" onclick="switchView('admin')"
-              class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700">
-              🛠 Ver en Panel Jefe de Taller
             </button>
           </div>
         </div>
@@ -421,7 +413,7 @@
       <section id="seccionConsulta" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 h-fit">
         <div class="border-b border-slate-800 pb-3">
           <h3 class="text-lg font-bold text-white">🔍 Rastreo en Vivo por Placa</h3>
-          <p class="text-xs text-slate-400 mt-1">Consulta estado, hora de entrega y valor de proforma.</p>
+          <p class="text-xs text-slate-400 mt-1">Verifica el avance de tu vehículo y estado de proforma.</p>
         </div>
         <div class="space-y-3">
           <input type="text" id="buscarPlacaInput" maxlength="8" placeholder="Ingresa placa (Ej: PBA-1234)"
@@ -436,17 +428,41 @@
     </div>
   </main>
 
+  <!-- ==================== MODAL PIN ACCESO JEFE DE TALLER ==================== -->
+  <div id="modalPinAdmin" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+    <div class="glass-card rounded-2xl max-w-sm w-full p-6 space-y-4 border-slate-700">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">🔒 Acceso Restringido — Taller</h3>
+        <button onclick="cerrarModalPin()" class="text-slate-400 hover:text-white text-sm">✕</button>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Ingresa el PIN del Jefe de Taller para gestionar las 9 estaciones, aprobar órdenes y notificar clientes. <br>
+        <span class="text-orange-400 font-semibold">(PIN Demo Proyecto: 2204)</span>
+      </p>
+      <input type="password" id="inputPinTaller" maxlength="6" placeholder="••••"
+        class="w-full px-4 py-2.5 rounded-xl input-dark text-center text-lg font-bold tracking-widest" />
+      <p id="errPinTaller" class="text-xs text-red-400 hidden">PIN incorrecto. Intenta nuevamente.</p>
+      <div class="flex gap-2">
+        <button onclick="cerrarModalPin()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancelar</button>
+        <button onclick="verificarPinTaller()" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold">Ingresar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== VISTA ADMIN (JEFE DE TALLER) ==================== -->
   <main id="viewAdmin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
     
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
         <h2 class="text-xl sm:text-2xl font-extrabold">Panel de Control — Jefe de Taller</h2>
-        <p class="text-xs text-slate-400">Gestión de 9 bahías, órdenes multiservicio, notificación automática de retiro por WhatsApp y Prefacturas.</p>
+        <p class="text-xs text-slate-400">Gestión de 9 bahías, envío de proformas para aprobación y notificación automática de retiro por WhatsApp.</p>
       </div>
       <div class="flex gap-2">
         <button onclick="cargarDemo()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700">
           + Cargar Vehículo Demo
+        </button>
+        <button onclick="cerrarSesionAdmin()" class="px-3.5 py-2 rounded-lg bg-red-950/60 hover:bg-red-900/60 text-xs font-semibold text-red-300 border border-red-500/30">
+          🔒 Salir Taller
         </button>
       </div>
     </div>
@@ -467,8 +483,8 @@
 
     <!-- TABLA DE ÓRDENES Y CITAS -->
     <section class="glass-card rounded-2xl p-4 sm:p-6 space-y-4 overflow-x-auto">
-      <h3 class="text-base sm:text-lg font-bold">Citas Agendadas, Notificaciones al Cliente y Proformas</h3>
-      <table class="w-full text-left border-collapse text-xs min-w-[760px]">
+      <h3 class="text-base sm:text-lg font-bold">Citas Agendadas, Aprobación de Proformas y Avance</h3>
+      <table class="w-full text-left border-collapse text-xs min-w-[780px]">
         <thead>
           <tr class="border-b border-slate-800 text-slate-400 uppercase">
             <th class="py-3 px-2">Código / Horario</th>
@@ -476,8 +492,8 @@
             <th class="py-3 px-2">Vehículo / Placa</th>
             <th class="py-3 px-2">Servicios / Proforma</th>
             <th class="py-3 px-2">Estación</th>
-            <th class="py-3 px-2">Estado (Notifica al Finalizar)</th>
-            <th class="py-3 px-2">Acciones</th>
+            <th class="py-3 px-2">Estado del Servicio</th>
+            <th class="py-3 px-2">Documentos</th>
           </tr>
         </thead>
         <tbody id="tablaCitasBody" class="divide-y divide-slate-800/80"></tbody>
@@ -508,6 +524,9 @@
   </footer>
 
   <script>
+    const PIN_TALLER = "2204";
+    const WHATSAPP_TALLER = "593991234567"; // Número recepción taller para respuesta de aprobación
+
     // --- CATÁLOGO DE MANTENIMIENTOS, TIEMPOS ESTÁNDAR Y REPUESTOS COTIDIANOS (USD) ---
     const CATALOGO_MANTENIMIENTO = {
       "Mecánica Rápida": {
@@ -588,7 +607,7 @@
       return `${h}h ${String(m).padStart(2, '0')}m (${hrsDecimal} hrs)`;
     }
 
-    // --- CONSTRUYE EL LINK EXCLUSIVO PARA EL CELULAR DEL CLIENTE CON DATOS SINCRONIZADOS ---
+    // --- LINK EXCLUSIVO PARA EL CELULAR DEL CLIENTE ---
     function obtenerUrlClienteExclusiva(c) {
       const baseUrl = window.location.href.split('?')[0].split('#')[0];
       const urlBaseLimpia = baseUrl.startsWith('http')
@@ -596,6 +615,13 @@
         : 'https://sebassangoquiza10-glitch.github.io/sango-motors/';
 
       const totalVal = c.proforma ? c.proforma.total.toFixed(2) : "0.00";
+      const subVal = c.proforma ? c.proforma.subtotal.toFixed(2) : "0.00";
+      const ivaVal = c.proforma ? c.proforma.iva.toFixed(2) : "0.00";
+      // Codificamos lista compacta de ítems para mostrarla en el móvil del cliente
+      const itemsCompact = c.proforma
+        ? c.proforma.items.map(i => `${i.cant}x ${i.desc} ($${i.sub.toFixed(2)})`).join('||')
+        : '';
+
       const params = new URLSearchParams({
         vista: 'cliente',
         placa: c.placa,
@@ -607,7 +633,10 @@
         bahia: c.bahia ? `Bahía ${c.bahia}` : 'Por asignar',
         ing: c.horaIngreso || '10:30',
         ent: c.horaEntrega || '15:00',
-        tot: totalVal
+        sub: subVal,
+        iva: ivaVal,
+        tot: totalVal,
+        items: itemsCompact
       });
       return `${urlBaseLimpia}?${params.toString()}`;
     }
@@ -679,7 +708,7 @@
     }
 
     const hoyISO = new Date().toISOString().split('T')[0];
-    let citas = JSON.parse(localStorage.getItem('sango_motors_citas_v6')) || [
+    let citas = JSON.parse(localStorage.getItem('sango_motors_citas_v7')) || [
       {
         codigo: "SM-1001",
         nombre: "Ing. Marco Andrade",
@@ -705,11 +734,14 @@
     ];
 
     function guardarCitas() {
-      localStorage.setItem('sango_motors_citas_v6', JSON.stringify(citas));
+      localStorage.setItem('sango_motors_citas_v7', JSON.stringify(citas));
     }
 
-    // --- RENDERIZAR TARJETA MÓVIL EXCLUSIVA PARA EL CLIENTE ---
+    let datosMovilActuales = null;
+
+    // --- VISTA MÓVIL EXCLUSIVA PARA EL CLIENTE (PROFORMA + APROBACIÓN + AVANCE) ---
     function renderVistaSeguimientoMovil(datos) {
+      datosMovilActuales = datos;
       document.getElementById('mainNavButtons').classList.add('hidden');
       document.getElementById('badgeSoloCliente').classList.remove('hidden');
       document.getElementById('badgeSoloCliente').classList.add('flex');
@@ -717,10 +749,88 @@
       document.getElementById('viewAdmin').classList.add('hidden');
       document.getElementById('viewSeguimientoMovil').classList.remove('hidden');
 
+      const esEsperandoAprobacion = datos.estado === "Esperando Aprobación";
+      const esRechazado = datos.estado === "Rechazado por Cliente";
       const esFinalizado = datos.estado === "Finalizado";
       const esEnProceso = datos.estado === "En Proceso";
 
-      const progresoPct = esFinalizado ? "100%" : esEnProceso ? "65%" : "25%";
+      // Paso 1: Si está esperando aprobación de proforma, el cliente ve el detalle y decide si acepta o rechaza
+      if (esEsperandoAprobacion) {
+        const listaItemsHtml = datos.itemsList && datos.itemsList.length > 0
+          ? datos.itemsList.map(linea => `<li class="py-1.5 border-b border-slate-800/80 text-slate-200">• ${linea}</li>`).join('')
+          : `<li class="py-1.5 text-slate-300">• ${datos.especialidad}</li>`;
+
+        document.getElementById('tarjetaSeguimientoMovil').innerHTML = `
+          <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono text-orange-400 font-bold">PROFORMA ${datos.codigo}</span>
+              <h2 class="text-xl font-extrabold text-white mt-0.5">${datos.placa}</h2>
+              <p class="text-xs text-slate-400">${datos.modelo} • ${datos.nombre}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full border text-[11px] font-extrabold bg-orange-500/20 text-orange-400 border-orange-500/40">
+              Pendiente de Aprobación
+            </span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-200 text-xs leading-relaxed">
+            🧾 <strong>Revisa tu Proforma de Mantenimiento:</strong> Confirma si deseas aprobar los repuestos y tiempos detallados para iniciar el trabajo en tu vehículo.
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2 text-xs">
+            <div class="font-bold text-orange-400 uppercase text-[11px]">Detalle de Repuestos y Mano de Obra</div>
+            <ul class="space-y-0.5 text-[11px]">${listaItemsHtml}</ul>
+            <div class="pt-2 border-t border-slate-800 space-y-1 text-right">
+              <div class="text-slate-400">Subtotal: <strong class="text-slate-200">$${datos.subtotal}</strong> | IVA (15%): <strong class="text-slate-200">$${datos.iva}</strong></div>
+              <div class="text-base font-extrabold text-emerald-400">TOTAL PROFORMA: $${datos.total} USD</div>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-xs flex justify-between">
+            <span class="text-slate-400">Entrega estimada al aprobar:</span>
+            <strong class="text-sky-400">${datos.horaEntrega}</strong>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button type="button" onclick="responderProformaCliente(true)"
+              class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-600/20">
+              ✅ Aceptar Proforma e Iniciar
+            </button>
+            <button type="button" onclick="responderProformaCliente(false)"
+              class="w-full py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-red-950/70 text-slate-300 hover:text-red-300 font-bold text-xs sm:text-sm border border-slate-700 hover:border-red-500/40 transition">
+              ❌ Rechazar / Revisar
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // Paso 2: Si el cliente rechazó la proforma
+      if (esRechazado) {
+        document.getElementById('tarjetaSeguimientoMovil').innerHTML = `
+          <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono text-slate-400 font-bold">ORDEN ${datos.codigo}</span>
+              <h2 class="text-xl font-extrabold text-white mt-0.5">${datos.placa}</h2>
+              <p class="text-xs text-slate-400">${datos.modelo}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full border text-xs font-extrabold bg-red-500/20 text-red-400 border-red-500/40">
+              Proforma Rechazada
+            </span>
+          </div>
+          <div class="p-4 rounded-xl bg-red-950/40 border border-red-500/30 text-red-200 text-xs space-y-2 leading-relaxed">
+            <div class="font-bold text-sm">❌ Has rechazado esta proforma</div>
+            <p>No se realizará ningún trabajo ni cobro en tu vehículo sin tu autorización previa. Si deseas re-cotizar o aprobarla más tarde, puedes hacerlo aquí:</p>
+          </div>
+          <button type="button" onclick="responderProformaCliente(true)"
+            class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+            ✅ Cambiar de opinión y Aprobar Proforma ($${datos.total} USD)
+          </button>
+        `;
+        return;
+      }
+
+      // Paso 3: Vista pura de avance en tiempo real (cuando ya está Aprobado, En Proceso o Finalizado)
+      const progresoPct = esFinalizado ? "100%" : esEnProceso ? "65%" : "30%";
       const progresoColor = esFinalizado ? "bg-emerald-500" : esEnProceso ? "bg-amber-500" : "bg-sky-500";
       const badgeClase = esFinalizado
         ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
@@ -732,22 +842,22 @@
         ? `<div class="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 space-y-1">
             <div class="text-sm sm:text-base font-extrabold">🎉 ¡TU VEHÍCULO ESTÁ LISTO PARA RETIRO!</div>
             <p class="text-xs text-emerald-200 leading-relaxed">
-              Los trabajos finalizaron con éxito y tu vehículo aprobó el control ambiental <strong>NTE INEN 2204</strong>. Ya puedes acercarte a recepción en Sango Motor's.
+              Mantenimiento finalizado y control ambiental <strong>NTE INEN 2204</strong> aprobado. Ya puedes acercarte a recepción en Sango Motor's.
             </p>
            </div>`
         : esEnProceso
           ? `<div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs">
-              🔧 <strong>Tu vehículo está siendo atendido en este momento</strong> en ${datos.bahia}. Te notificaremos por WhatsApp apenas esté listo.
+              🔧 <strong>Vehículo en intervención técnica</strong> en ${datos.bahia}. Te avisaremos por WhatsApp apenas concluya.
              </div>`
           : `<div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs">
-              📅 <strong>Cita confirmada y agendada.</strong> Tu vehículo ingresará según el horario programado.
+              ✅ <strong>Proforma Aprobada.</strong> Tu vehículo está programado para ingresar a estación de trabajo.
              </div>`;
 
       const idxLocal = citas.findIndex(c => c.placa === datos.placa);
       const btnPrefactura = idxLocal !== -1
         ? `<button type="button" onclick="verDocumento(${idxLocal}, 'PROFORMA')"
-            class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs sm:text-sm transition shadow-lg shadow-orange-500/20">
-            🧾 Ver / Descargar Prefactura Detallada
+            class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-orange-400 font-bold text-xs border border-slate-700 transition">
+            🧾 Ver Prefactura Aprobada
            </button>`
         : "";
 
@@ -768,23 +878,23 @@
         <!-- BARRA DE PROGRESO VISUAL -->
         <div class="space-y-1.5">
           <div class="flex justify-between text-[11px] font-semibold text-slate-400">
-            <span>Progreso del servicio</span>
+            <span>Avance del mantenimiento</span>
             <span class="text-white font-bold">${progresoPct}</span>
           </div>
           <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
             <div class="h-full ${progresoColor} transition-all duration-500" style="width: ${progresoPct}"></div>
           </div>
           <div class="grid grid-cols-3 text-[10px] text-slate-400 pt-1">
-            <span class="${!esEnProceso && !esFinalizado ? 'text-sky-400 font-bold' : ''}">1. Agendado</span>
-            <span class="text-center ${esEnProceso ? 'text-amber-400 font-bold' : ''}">2. En Taller</span>
+            <span class="${!esEnProceso && !esFinalizado ? 'text-sky-400 font-bold' : ''}">1. Aprobado</span>
+            <span class="text-center ${esEnProceso ? 'text-amber-400 font-bold' : ''}">2. En Bahía</span>
             <span class="text-right ${esFinalizado ? 'text-emerald-400 font-bold' : ''}">3. Listo Retiro</span>
           </div>
         </div>
 
-        <!-- DETALLES DE LA ORDEN -->
+        <!-- RESUMEN DE AVANCE -->
         <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2.5 text-xs">
           <div class="flex justify-between gap-2">
-            <span class="text-slate-400">Servicios:</span>
+            <span class="text-slate-400">Servicios aprobados:</span>
             <strong class="text-white text-right">${datos.especialidad}</strong>
           </div>
           <div class="flex justify-between gap-2">
@@ -800,7 +910,7 @@
             <strong class="text-sky-400">${datos.horaEntrega}</strong>
           </div>
           <div class="flex justify-between gap-2 pt-2 border-t border-slate-800 text-sm">
-            <span class="text-slate-300 font-semibold">Total Prefactura (IVA inc.):</span>
+            <span class="text-slate-300 font-semibold">Total Aprobado (IVA inc.):</span>
             <strong class="text-emerald-400 font-extrabold">$${datos.total} USD</strong>
           </div>
         </div>
@@ -809,21 +919,84 @@
       `;
     }
 
-    function salirModoSeguimientoMovil() {
-      document.getElementById('viewSeguimientoMovil').classList.add('hidden');
-      document.getElementById('badgeSoloCliente').classList.add('hidden');
-      document.getElementById('badgeSoloCliente').classList.remove('flex');
-      document.getElementById('mainNavButtons').classList.remove('hidden');
-      // En modo cliente puro desde enlace móvil, ocultamos el botón admin para mantener privacidad del taller
-      if (new URLSearchParams(window.location.search).get('vista') === 'cliente') {
-        document.getElementById('btnNavAdmin').classList.add('hidden');
-        document.getElementById('btnVerEnAdminComp').classList.add('hidden');
+    // --- RESPUESTA DEL CLIENTE A LA PROFORMA (ACEPTA O RECHAZA) ---
+    function responderProformaCliente(acepta) {
+      if (!datosMovilActuales) return;
+
+      const nuevoEstado = acepta ? "Aprobado por Cliente" : "Rechazado por Cliente";
+      datosMovilActuales.estado = nuevoEstado;
+
+      // Sincroniza si existe en memoria local
+      const idxLocal = citas.findIndex(c => c.placa === datosMovilActuales.placa);
+      if (idxLocal !== -1) {
+        citas[idxLocal].estado = nuevoEstado;
+        guardarCitas();
       }
-      document.getElementById('viewCliente').classList.remove('hidden');
+
+      // Actualiza la URL del navegador para mantener el nuevo estado
+      const urlAct = new URL(window.location.href);
+      urlAct.searchParams.set('est', nuevoEstado);
+      window.history.replaceState({}, '', urlAct.toString());
+
+      renderVistaSeguimientoMovil(datosMovilActuales);
+
+      // Notifica al taller por WhatsApp la decisión del cliente
+      const textoRespuesta = acepta
+        ? `\u{2705} *PROFORMA APROBADA — SANGO MOTOR'S*\n` +
+          `Hola taller, soy *${datosMovilActuales.nombre}*.\n` +
+          `\u{1F4CC} *Orden:* ${datosMovilActuales.codigo} | *Placa:* ${datosMovilActuales.placa}\n` +
+          `\u{1F4B5} *Total Aprobado:* $${datosMovilActuales.total} USD\n` +
+          `Autorizo iniciar los trabajos de *${datosMovilActuales.especialidad}*.`
+        : `\u{274C} *PROFORMA RECHAZADA — SANGO MOTOR'S*\n` +
+          `Hola taller, soy *${datosMovilActuales.nombre}*.\n` +
+          `\u{1F4CC} *Orden:* ${datosMovilActuales.codigo} | *Placa:* ${datosMovilActuales.placa}\n` +
+          `Por el momento *NO apruebo* la proforma por $${datosMovilActuales.total} USD. Solicito revisión.`;
+
+      window.open(`https://wa.me/${WHATSAPP_TALLER}?text=${encodeURIComponent(textoRespuesta)}`, '_blank');
     }
 
     function handleLogoClick() {
       if (new URLSearchParams(window.location.search).get('vista') === 'cliente') return;
+      switchView('cliente');
+    }
+
+    // --- SEGURIDAD PANEL JEFE DE TALLER ---
+    function solicitarAccesoAdmin() {
+      if (sessionStorage.getItem('sango_admin_auth') === '1') {
+        switchView('admin');
+        return;
+      }
+      document.getElementById('inputPinTaller').value = '';
+      document.getElementById('errPinTaller').classList.add('hidden');
+      const m = document.getElementById('modalPinAdmin');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => document.getElementById('inputPinTaller').focus(), 100);
+    }
+
+    function cerrarModalPin() {
+      const m = document.getElementById('modalPinAdmin');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function verificarPinTaller() {
+      const pin = document.getElementById('inputPinTaller').value.trim();
+      if (pin === PIN_TALLER) {
+        sessionStorage.setItem('sango_admin_auth', '1');
+        cerrarModalPin();
+        switchView('admin');
+      } else {
+        document.getElementById('errPinTaller').classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('inputPinTaller').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') verificarPinTaller();
+    });
+
+    function cerrarSesionAdmin() {
+      sessionStorage.removeItem('sango_admin_auth');
       switchView('cliente');
     }
 
@@ -1100,6 +1273,7 @@
         st.esp === primerServicio && !citas.some(c => c.bahia === st.id && c.estado !== "Finalizado")
       );
 
+      // Estado inicial: Esperando Aprobación de Proforma por parte del cliente
       const nuevaCita = {
         codigo,
         nombre,
@@ -1118,7 +1292,7 @@
         alerta: alertaDesc,
         notas: notas || "Sin novedades adicionales",
         bahia: bahiaLibre ? bahiaLibre.id : 0,
-        estado: "Pendiente",
+        estado: "Esperando Aprobación",
         notificadoListo: false,
         residuos: "Por registrar al finalizar servicio"
       };
@@ -1127,33 +1301,30 @@
       guardarCitas();
       ultimaCitaIndex = 0;
 
-      const linkConsultaMovil = obtenerUrlClienteExclusiva(nuevaCita);
+      const linkAprobacionMovil = obtenerUrlClienteExclusiva(nuevaCita);
       const listaRepuestosWA = proforma.items
         .map(it => `  • (${it.cant}) ${it.desc}: $${it.sub.toFixed(2)}`)
         .join('\n');
 
       const waInternacional = "593" + whatsapp.substring(1);
       const mensajeWA = encodeURIComponent(
-        `\u{1F527} *SANGO MOTOR'S — Proforma y Confirmación de Cita*\n` +
+        `\u{1F9FE} *SANGO MOTOR'S — Proforma de Mantenimiento para Aprobación*\n` +
         `\u{1F4CC} *Código:* ${codigo}\n` +
         `\u{1F464} *Cliente:* ${nombre}\n` +
         `\u{1F697} *Vehículo:* ${modelo} (${anio}) | *Placa:* ${placa}\n` +
-        `\u{23F1} *Kilometraje:* ${km.toLocaleString()} km\n` +
-        `\u{1F6E0} *Servicios (${seleccionados.length}):* ${especialidadTexto}\n` +
-        `\u{1F4C5} *Fecha:* ${fecha}\n` +
-        `\u{1F552} *Ingreso:* ${horaIngreso} | *Entrega Estimada:* ${tiempo.textoEntrega} (${proforma.duracionTexto})\n\n` +
-        `\u{1F9FE} *DETALLE PROFORMA:*\n${listaRepuestosWA}\n` +
+        `\u{1F6E0} *Servicios:* ${especialidadTexto}\n` +
+        `\u{1F552} *Ingreso:* ${horaIngreso} | *Entrega Estimada:* ${tiempo.textoEntrega}\n\n` +
+        `*DETALLE DE REPUESTOS Y MANO DE OBRA:*\n${listaRepuestosWA}\n` +
         `  • Subtotal: $${proforma.subtotal.toFixed(2)} | IVA (15%): $${proforma.iva.toFixed(2)}\n` +
-        `\u{1F4B5} *TOTAL ESTIMADO: $${proforma.total.toFixed(2)} USD*\n\n` +
-        `\u{1F4F1} *Sigue el avance de tu vehículo desde tu celular aquí:*\n${linkConsultaMovil}`
+        `\u{1F4B5} *TOTAL PROFORMA: $${proforma.total.toFixed(2)} USD*\n\n` +
+        `\u{1F447} *Ingresa a este enlace en tu celular para ACEPTAR o RECHAZAR la proforma y seguir el avance de tu vehículo:*\n${linkAprobacionMovil}`
       );
       const urlWhatsapp = `https://wa.me/${waInternacional}?text=${mensajeWA}`;
 
       document.getElementById('compCodigo').textContent = codigo;
       document.getElementById('compResumen').innerHTML =
-        `Vehículo <strong>${modelo} (${placa})</strong> agendado para <strong>${especialidadTexto}</strong> el <strong>${fecha}</strong>.<br>` +
-        `Ingreso: <strong>${horaIngreso}</strong> → Entrega estimada: <strong>${tiempo.textoEntrega}</strong> (${proforma.duracionTexto}).<br>` +
-        `Total Proforma (con IVA 15%): <strong class="text-emerald-400">$${proforma.total.toFixed(2)} USD</strong>.`;
+        `Proforma para <strong>${modelo} (${placa})</strong> lista por <strong class="text-emerald-400">$${proforma.total.toFixed(2)} USD</strong>.<br>` +
+        `Envíala al WhatsApp del cliente para que la <strong>acepte o rechace</strong> desde su celular y pueda seguir el avance en tiempo real.`;
       document.getElementById('btnAbrirWhatsapp').href = urlWhatsapp;
       document.getElementById('comprobanteCita').classList.remove('hidden');
 
@@ -1191,7 +1362,9 @@
         ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
         : encontrada.estado === "En Proceso"
           ? "bg-amber-500/20 text-amber-400 border-amber-500/40"
-          : "bg-sky-500/20 text-sky-400 border-sky-500/40";
+          : encontrada.estado === "Rechazado por Cliente"
+            ? "bg-red-500/20 text-red-400 border-red-500/40"
+            : "bg-sky-500/20 text-sky-400 border-sky-500/40";
 
       const totalStr = encontrada.proforma ? `$${encontrada.proforma.total.toFixed(2)} USD` : "Por cotizar";
 
@@ -1215,7 +1388,7 @@
           <p class="text-slate-400">Estación: <strong class="text-orange-400">${encontrada.bahia ? 'Bahía ' + encontrada.bahia : 'Por asignar'}</strong></p>
           <p class="text-slate-400">Total Proforma (IVA inc.): <strong class="text-emerald-400">${totalStr}</strong></p>
           <button type="button" onclick="verDocumento(${idx}, 'PROFORMA')" class="w-full mt-1 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-orange-400 font-bold border border-slate-700">
-            🧾 Ver Detalle de Prefactura / Repuestos
+            🧾 Ver Detalle de Prefactura
           </button>
         </div>
       `;
@@ -1254,7 +1427,7 @@
         `\u{1F4CC} *Orden:* ${c.codigo}\n` +
         `\u{1F331} *Control Ambiental:* Gases verificados bajo norma NTE INEN 2204 y residuos peligrosos segregados.\n` +
         `\u{1F4B5} *Total Prefactura (IVA 15% inc.):* ${totalTxt} USD\n\n` +
-        `\u{1F4F1} *Abre tu tarjeta de retiro y detalle desde tu celular aquí:*\n${linkRastreoMovil}\n\n` +
+        `\u{1F4F1} *Abre tu tarjeta de retiro desde tu celular aquí:*\n${linkRastreoMovil}\n\n` +
         `¡Ya puedes acercarte a retirar tu vehículo en Sango Motor's!`
       );
       return `https://wa.me/593${c.whatsapp.substring(1)}?text=${msg}`;
@@ -1271,7 +1444,7 @@
 
       const toast = document.getElementById('toastNotificacion');
       document.getElementById('toastTexto').textContent =
-        `✅ Orden ${c.codigo} (${c.placa}) marcada como FINALIZADA. Notificación móvil lista para ${c.nombre} (${c.whatsapp}).`;
+        `✅ Orden ${c.codigo} (${c.placa}) FINALIZADA. Notificación móvil lista para ${c.nombre} (${c.whatsapp}).`;
       document.getElementById('toastLinkWa').href = waUrl;
       toast.classList.remove('hidden');
 
@@ -1285,7 +1458,7 @@
     function renderAdmin() {
       const grid = document.getElementById('gridBahias');
       grid.innerHTML = ESTACIONES.map(est => {
-        const ocupadaPor = citas.find(c => c.bahia === est.id && c.estado !== "Finalizado");
+        const ocupadaPor = citas.find(c => c.bahia === est.id && c.estado !== "Finalizado" && c.estado !== "Rechazado por Cliente");
         return `
           <div class="glass-card p-3.5 rounded-xl border ${ocupadaPor ? 'border-amber-500/50 bg-amber-950/10' : 'border-emerald-500/30'}">
             <div class="flex justify-between items-center">
@@ -1305,9 +1478,13 @@
         const totalTxt = c.proforma ? `$${c.proforma.total.toFixed(2)}` : "$0.00";
         const waLink = c.estado === "Finalizado"
           ? generarUrlNotificacionListo(c)
-          : `https://wa.me/593${c.whatsapp.substring(1)}?text=${encodeURIComponent(
-              `\u{1F527} Hola ${c.nombre}, desde *Sango Motor's* te informamos que tu vehículo *${c.modelo} (${c.placa})* se encuentra en estado: *${c.estado}*.\n\u{1F552} Entrega estimada: *${c.horaEntrega || '15:00'}* | Total Proforma: *${totalTxt} USD*\n\u{1F4F1} Sigue el avance desde tu celular aquí: ${linkRastreoAdmin}`
-            )}`;
+          : c.estado === "Esperando Aprobación"
+            ? `https://wa.me/593${c.whatsapp.substring(1)}?text=${encodeURIComponent(
+                `\u{1F9FE} Hola ${c.nombre}, desde *Sango Motor's* te enviamos la proforma de *${c.especialidad}* para tu *${c.modelo} (${c.placa})* por *${totalTxt} USD*.\n\u{1F447} Acéptala o recházala en tu celular aquí para iniciar el trabajo:\n${linkRastreoAdmin}`
+              )}`
+            : `https://wa.me/593${c.whatsapp.substring(1)}?text=${encodeURIComponent(
+                `\u{1F527} Hola ${c.nombre}, tu vehículo *${c.modelo} (${c.placa})* está en estado: *${c.estado}*.\n\u{1F552} Entrega estimada: *${c.horaEntrega || '15:00'}*\n\u{1F4F1} Sigue el avance en tu celular aquí:\n${linkRastreoAdmin}`
+              )}`;
 
         return `
           <tr class="hover:bg-slate-900/60">
@@ -1336,8 +1513,10 @@
             </td>
             <td class="py-3 px-2 space-y-1">
               <select onchange="cambiarEstado(${idx}, this.value)" class="input-dark rounded-lg px-2 py-1 text-xs font-bold w-full">
-                <option value="Pendiente" ${c.estado === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
-                <option value="En Proceso" ${c.estado === 'En Proceso' ? 'selected' : ''}>En Proceso</option>
+                <option value="Esperando Aprobación" ${c.estado === 'Esperando Aprobación' ? 'selected' : ''}>Esperando Aprobación</option>
+                <option value="Aprobado por Cliente" ${c.estado === 'Aprobado por Cliente' ? 'selected' : ''}>Aprobado por Cliente</option>
+                <option value="Rechazado por Cliente" ${c.estado === 'Rechazado por Cliente' ? 'selected' : ''}>Rechazado por Cliente</option>
+                <option value="En Proceso" ${c.estado === 'En Proceso' ? 'selected' : ''}>En Proceso (En Bahía)</option>
                 <option value="Finalizado" ${c.estado === 'Finalizado' ? 'selected' : ''}>Finalizado (Notifica)</option>
               </select>
               ${c.estado === 'Finalizado'
@@ -1470,7 +1649,7 @@
         alerta: "ABC Preventivo + Frenos (30,000 km)",
         notas: "Cambio de aceite sintético y revisión de pastillas",
         bahia: 1,
-        estado: "En Proceso",
+        estado: "Esperando Aprobación",
         notificadoListo: false,
         residuos: "Por registrar al finalizar servicio"
       });
@@ -1487,6 +1666,10 @@
       if (vista === 'cliente' && placaParam) {
         const placaUp = placaParam.toUpperCase();
         const localMatch = citas.find(c => c.placa === placaUp);
+        const itemsRaw = params.get('items');
+        const itemsParsed = itemsRaw
+          ? itemsRaw.split('||').filter(Boolean)
+          : (localMatch && localMatch.proforma ? localMatch.proforma.items.map(i => `${i.cant}x ${i.desc} ($${i.sub.toFixed(2)})`) : []);
 
         const datosCliente = {
           codigo: params.get('cod') || (localMatch ? localMatch.codigo : 'SM-2026'),
@@ -1494,11 +1677,14 @@
           placa: placaUp,
           modelo: params.get('mod') || (localMatch ? `${localMatch.modelo} (${localMatch.anio})` : 'Vehículo Registrado'),
           especialidad: params.get('srv') || (localMatch ? localMatch.especialidad : 'Mantenimiento Automotriz'),
-          estado: params.get('est') || (localMatch ? localMatch.estado : 'En Proceso'),
+          estado: params.get('est') || (localMatch ? localMatch.estado : 'Esperando Aprobación'),
           bahia: params.get('bahia') || (localMatch && localMatch.bahia ? `Bahía ${localMatch.bahia}` : 'En estación'),
           horaIngreso: params.get('ing') || (localMatch ? localMatch.horaIngreso : '10:30'),
           horaEntrega: params.get('ent') || (localMatch ? localMatch.horaEntrega : '15:00'),
-          total: params.get('tot') || (localMatch && localMatch.proforma ? localMatch.proforma.total.toFixed(2) : '0.00')
+          subtotal: params.get('sub') || (localMatch && localMatch.proforma ? localMatch.proforma.subtotal.toFixed(2) : '0.00'),
+          iva: params.get('iva') || (localMatch && localMatch.proforma ? localMatch.proforma.iva.toFixed(2) : '0.00'),
+          total: params.get('tot') || (localMatch && localMatch.proforma ? localMatch.proforma.total.toFixed(2) : '0.00'),
+          itemsList: itemsParsed
         };
 
         renderVistaSeguimientoMovil(datosCliente);

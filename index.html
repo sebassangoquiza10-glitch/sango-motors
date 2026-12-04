@@ -343,7 +343,7 @@
 
           <!-- AVISO TRANSPARENTE DE INSPECCIÓN PREVIA (SIN PROFORMA ADELANTADA) -->
           <div class="rounded-xl border border-amber-500/30 bg-amber-950/20 p-3.5 text-xs text-amber-200/90 leading-relaxed">
-            🔍 <strong>Política de Precio Justo Sango Motor's:</strong> No emitimos cobros estimados sin revisar el vehículo. Al ingresar tu auto, nuestro equipo técnico realizará el diagnóstico físico en estación (ej. lectura con escáner OBD-II o evaluación real de desgaste de componentes) y te enviará la <strong>Proforma Exacta a tu WhatsApp</strong> para que tú decidas si apruebas o rechazas.
+            🔍 <strong>Política de Precio Justo Sango Motor's:</strong> En ninguno de nuestros 6 servicios emitimos prefacturas ni cobros adelantados sin revisar el vehículo. Al ingresar tu auto, evaluamos físicamente qué mantenimiento o repuesto deseas y necesitas realmente, y solo entonces te enviamos la <strong>Proforma Exacta a tu WhatsApp</strong> para que tú decidas si apruebas o rechazas.
           </div>
 
           <div>
@@ -669,7 +669,7 @@
     }
 
     const hoyISO = new Date().toISOString().split('T')[0];
-    let citas = JSON.parse(localStorage.getItem('sango_motors_citas_v8')) || [
+    let citas = JSON.parse(localStorage.getItem('sango_motors_citas_v9')) || [
       {
         codigo: "SM-1001",
         nombre: "Ing. Marco Andrade",
@@ -682,19 +682,19 @@
         especialidad: "Latonería y Pintura",
         fecha: hoyISO,
         horaIngreso: "10:30",
-        horaEntrega: "Hoy 13:00 (2 horas)",
-        proforma: construirObjetoProforma(PLANTILLAS_TALLER["Latonería Leve"]),
+        horaEntrega: "Tras evaluación física",
+        proforma: null,
         alerta: "Inspección Preventiva (50,000 km)",
-        notas: "Pequeño hundido en puerta delantera derecha, sin daño de pintura",
+        notas: "Revisión de latonería en puerta delantera derecha para definir alcance del trabajo",
         bahia: 9,
-        estado: "Proforma Lista (Por Aprobar)",
+        estado: "En Inspección Física",
         notificadoListo: false,
-        residuos: "Sin generación de solventes COV (desabollado en frío)"
+        residuos: "Por registrar al finalizar servicio"
       }
     ];
 
     function guardarCitas() {
-      localStorage.setItem('sango_motors_citas_v8', JSON.stringify(citas));
+      localStorage.setItem('sango_motors_citas_v9', JSON.stringify(citas));
     }
 
     let datosMovilActuales = null;
@@ -934,7 +934,9 @@
           `\u{1F4CC} *Orden:* ${datosMovilActuales.codigo} | *Placa:* ${datosMovilActuales.placa}\n` +
           `Por el momento *NO apruebo* la proforma por $${datosMovilActuales.total} USD. Solicito revisión.`;
 
-      window.open(`https://wa.me/${WHATSAPP_TALLER_INTL}?text=${encodeURIComponent(textoRespuesta)}`, '_blank');
+      const waUrlTaller = `https://wa.me/${WHATSAPP_TALLER_INTL}?text=${encodeURIComponent(textoRespuesta)}`;
+      // Redirige directo en móvil para evitar bloqueos de ventanas emergentes y garantizar que te llegue al WhatsApp
+      window.location.href = waUrlTaller;
     }
 
     function handleLogoClick() {
@@ -1306,6 +1308,17 @@
            </div>`
         : "";
 
+      const botonesAprobacionConsulta = (encontrada.estado === "Proforma Lista (Por Aprobar)" && encontrada.proforma)
+        ? `<div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="responderDesdeConsulta(${idx}, true)" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">
+              ✅ Aceptar Proforma
+            </button>
+            <button type="button" onclick="responderDesdeConsulta(${idx}, false)" class="py-2 px-2 rounded-lg bg-red-950/80 hover:bg-red-900 text-red-300 font-bold text-[11px] border border-red-500/40">
+              ❌ Rechazar
+            </button>
+           </div>`
+        : "";
+
       resDiv.innerHTML = `
         <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-700 space-y-2">
           ${bannerListo}
@@ -1317,11 +1330,35 @@
           <p class="text-slate-400">Servicios: <strong class="text-slate-200">${encontrada.especialidad}</strong></p>
           <p class="text-slate-400">Estación: <strong class="text-orange-400">${encontrada.bahia ? 'Bahía ' + encontrada.bahia : 'Por asignar'}</strong></p>
           <p class="text-slate-400">Proforma: <strong class="text-emerald-400">${totalStr}</strong></p>
-          <button type="button" onclick="verDocumento(${idx}, 'PROFORMA')" class="w-full mt-1 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-orange-400 font-bold border border-slate-700">
-            🧾 Ver Orden / Prefactura
+          <button type="button" onclick="verDocumento(${idx}, '${encontrada.proforma ? 'PROFORMA' : 'OT'}')" class="w-full mt-1 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-orange-400 font-bold border border-slate-700">
+            ${encontrada.proforma ? '🧾 Ver Prefactura Emitida' : '📄 Ver Orden de Recepción (Sin cobro aún)'}
           </button>
+          ${botonesAprobacionConsulta}
         </div>
       `;
+    }
+
+    function responderDesdeConsulta(idx, acepta) {
+      const c = citas[idx];
+      if (!c) return;
+      const nuevoEstado = acepta ? "Aprobado por Cliente" : "Rechazado por Cliente";
+      c.estado = nuevoEstado;
+      guardarCitas();
+      consultarPlaca();
+
+      const totalVal = c.proforma ? c.proforma.total.toFixed(2) : "0.00";
+      const textoRespuesta = acepta
+        ? `\u{2705} *PROFORMA APROBADA — SANGO MOTOR'S*\n` +
+          `Hola Sebastián, soy *${c.nombre}*.\n` +
+          `\u{1F4CC} *Orden:* ${c.codigo} | *Placa:* ${c.placa}\n` +
+          `\u{1F4B5} *Total Aprobado:* $${totalVal} USD\n` +
+          `Autorizo iniciar los trabajos en mi vehículo.`
+        : `\u{274C} *PROFORMA RECHAZADA — SANGO MOTOR'S*\n` +
+          `Hola Sebastián, soy *${c.nombre}*.\n` +
+          `\u{1F4CC} *Orden:* ${c.codigo} | *Placa:* ${c.placa}\n` +
+          `Por el momento *NO apruebo* la proforma por $${totalVal} USD. Solicito revisión.`;
+
+      window.open(`https://wa.me/${WHATSAPP_TALLER_INTL}?text=${encodeURIComponent(textoRespuesta)}`, '_blank');
     }
 
     // --- NAVEGACIÓN ---
@@ -1360,15 +1397,8 @@
       if (c.proforma && c.proforma.items && c.proforma.items.length > 0) {
         itemsBuilderActual = c.proforma.items.map(it => ({ ...it }));
       } else {
-        // Si es latonería o colisiones, sugiere trabajo puntual leve por defecto para no sobre-cotizar
-        const srv = c.especialidad.toLowerCase();
-        if (srv.includes('latoner') || srv.includes('colis')) {
-          itemsBuilderActual = PLANTILLAS_TALLER["Latonería Leve"].map(it => ({ ...it }));
-        } else if (PLANTILLAS_TALLER[c.serviciosLista[0]]) {
-          itemsBuilderActual = PLANTILLAS_TALLER[c.serviciosLista[0]].map(it => ({ ...it }));
-        } else {
-          itemsBuilderActual = [{ cant: 1, desc: `Trabajo puntual: ${c.especialidad}`, unit: 30.00 }];
-        }
+        // Inicia siempre en blanco para que el taller cotice únicamente lo evaluado y acordado con el cliente
+        itemsBuilderActual = [{ cant: 1, desc: "", unit: 0.00 }];
       }
 
       renderTablaBuilder();
@@ -1485,7 +1515,16 @@
         `\u{1F4B5} *TOTAL PROFORMA: $${c.proforma.total.toFixed(2)} USD*\n\n` +
         `\u{1F447} *Ingresa a este enlace en tu celular para ACEPTAR o RECHAZAR la proforma y ver el avance en vivo:*\n${linkMovilCliente}`
       );
-      window.open(`https://wa.me/${waClienteIntl}?text=${msg}`, '_blank');
+      const urlWaFinal = `https://wa.me/${waClienteIntl}?text=${msg}`;
+      const toast = document.getElementById('toastNotificacion');
+      document.getElementById('toastTexto').innerHTML =
+        `🧾 Proforma de <strong>${c.placa}</strong> ($${c.proforma.total.toFixed(2)}) lista para enviar a <strong>${c.nombre}</strong>.`;
+      const linkWaEl = document.getElementById('toastLinkWa');
+      linkWaEl.href = urlWaFinal;
+      linkWaEl.textContent = "📲 Enviar Proforma con Botones Aceptar/Rechazar por WhatsApp";
+      toast.classList.remove('hidden');
+
+      window.open(urlWaFinal, '_blank');
     }
 
     // --- NOTIFICACIÓN WHATSAPP DE VEHÍCULO LISTO ---
@@ -1602,9 +1641,14 @@
               }
             </td>
             <td class="py-3 px-2 space-y-1">
-              <button onclick="verDocumento(${idx}, 'PROFORMA')" class="block w-full px-2.5 py-1 rounded bg-orange-500 hover:bg-orange-600 text-white font-semibold">
-                🧾 Prefactura
-              </button>
+              ${tieneProf
+                ? `<button onclick="verDocumento(${idx}, 'PROFORMA')" class="block w-full px-2.5 py-1 rounded bg-orange-500 hover:bg-orange-600 text-white font-semibold">
+                    🧾 Prefactura
+                   </button>`
+                : `<span class="block w-full px-2.5 py-1 rounded bg-slate-800/80 text-slate-500 text-center font-semibold border border-slate-700/60" title="Se habilita tras armar proforma">
+                    ⏳ Sin Prefactura
+                   </span>`
+              }
               <button onclick="verDocumento(${idx}, 'OT')" class="block w-full px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold">
                 📄 Orden OT
               </button>

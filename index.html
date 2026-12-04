@@ -1239,27 +1239,56 @@
       guardarCitas();
       ultimaCitaIndex = 0;
 
-      // El cliente envía su solicitud de ingreso directo a TU WhatsApp (0998867578)
+      const linkClienteCita = obtenerUrlClienteExclusiva(nuevaCita);
+      const waClienteCitaIntl = "593" + whatsapp.substring(1);
+
+      // 1) Notificación al número del cliente que hizo la reserva
+      const mensajeAlCliente = encodeURIComponent(
+        `\u{2705} *CITA CONFIRMADA — SANGO MOTOR'S*\n` +
+        `Hola *${nombre}*, tu cita de ingreso y evaluación técnica ha sido registrada:\n\n` +
+        `\u{1F4CC} *Orden:* ${codigo}\n` +
+        `\u{1F698} *Vehículo:* ${modelo} (${anio}) | *Placa:* ${placa}\n` +
+        `\u{1F6E0} *Servicio:* ${especialidadTexto}\n` +
+        `\u{1F4C5} *Fecha y Hora:* ${fecha} a las ${horaIngreso}\n\n` +
+        `Tras revisar tu vehículo en el taller, recibirás tu proforma exacta para que confirmes si apruebas o rechazas.\n` +
+        `\u{1F4F1} *Sigue el estado de tu vehículo aquí:*\n${linkClienteCita}`
+      );
+      const urlWhatsappCliente = `https://wa.me/${waClienteCitaIntl}?text=${mensajeAlCliente}`;
+
+      // 2) Aviso de respaldo al número del taller (0998867578)
       const mensajeAlTaller = encodeURIComponent(
         `\u{1F697} *NUEVA CITA DE INGRESO — SANGO MOTOR'S*\n` +
-        `Hola Sebastián, agendé una revisión en el taller:\n\n` +
         `\u{1F4CC} *Orden:* ${codigo}\n` +
         `\u{1F464} *Cliente:* ${nombre} (${whatsapp})\n` +
         `\u{1F698} *Vehículo:* ${modelo} (${anio}) | *Placa:* ${placa} | ${km.toLocaleString()} km\n` +
-        `\u{1F6E0} *Servicio solicitado:* ${especialidadTexto}\n` +
-        `\u{1F4C5} *Fecha/Hora Ingreso:* ${fecha} a las ${horaIngreso}\n` +
-        `\u{1F4DD} *Detalle reportado:* ${notas || 'Evaluación general'}`
+        `\u{1F6E0} *Servicio:* ${especialidadTexto}\n` +
+        `\u{1F4C5} *Ingreso:* ${fecha} a las ${horaIngreso}`
       );
       const urlWhatsappTaller = `https://wa.me/${WHATSAPP_TALLER_INTL}?text=${mensajeAlTaller}`;
 
       document.getElementById('compCodigo').textContent = codigo;
       document.getElementById('compResumen').innerHTML =
-        `Tu cita para <strong>${modelo} (${placa})</strong> quedó agendada el <strong>${fecha} a las ${horaIngreso}</strong>.<br>` +
-        `Al ingresar al taller, revisaremos físicamente el vehículo y te enviaremos la <strong>proforma exacta a tu WhatsApp (${whatsapp})</strong> para que la apruebes antes de trabajar.`;
-      document.getElementById('btnAbrirWhatsapp').href = urlWhatsappTaller;
+        `Cita para <strong>${modelo} (${placa})</strong> agendada el <strong>${fecha} a las ${horaIngreso}</strong>.<br>` +
+        `Se enviará la notificación de reserva al número del cliente (<strong>${whatsapp}</strong>) y, tras la inspección, su confirmación o rechazo llegará directo al taller (<strong>${WHATSAPP_TALLER_LOCAL}</strong>).`;
+      const btnWa = document.getElementById('btnAbrirWhatsapp');
+      btnWa.href = urlWhatsappCliente;
+      btnWa.textContent = `📲 Enviar Notificación de Cita al Cliente (${whatsapp})`;
+
+      let btnTallerSec = document.getElementById('btnNotificarTallerSec');
+      if (!btnTallerSec) {
+        btnTallerSec = document.createElement('a');
+        btnTallerSec.id = 'btnNotificarTallerSec';
+        btnTallerSec.target = '_blank';
+        btnTallerSec.rel = 'noopener noreferrer';
+        btnTallerSec.className = 'text-center inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold text-xs transition shadow';
+        btnWa.parentNode.insertBefore(btnTallerSec, btnWa.nextSibling);
+      }
+      btnTallerSec.href = urlWhatsappTaller;
+      btnTallerSec.textContent = `🔧 Notificar Ingreso al Taller (${WHATSAPP_TALLER_LOCAL})`;
+
       document.getElementById('comprobanteCita').classList.remove('hidden');
 
-      window.open(urlWhatsappTaller, '_blank');
+      window.open(urlWhatsappCliente, '_blank');
     });
 
     function verOrdenUltima() {

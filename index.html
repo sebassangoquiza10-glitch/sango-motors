@@ -71,12 +71,12 @@
   <!-- ==================== VISTA EXCLUSIVA SEGUIMIENTO MÓVIL DEL CLIENTE ==================== -->
   <main id="viewSeguimientoMovil" class="hidden flex-1 max-w-xl w-full mx-auto px-4 py-6 space-y-5">
     <div id="tarjetaSeguimientoMovil" class="glass-card rounded-2xl p-5 sm:p-6 space-y-5 border-slate-700 shadow-2xl">
-      <!-- Se llena dinámicamente desde la URL o búsqueda -->
+      <!-- Se llena dinámicamente desde la URL -->
     </div>
 
     <div class="text-center space-y-2 pt-2">
       <p class="text-[11px] text-slate-500">
-        Vista privada de seguimiento vehicular • Sango Motor's (NTE INEN 2204)
+        Vista privada de seguimiento vehicular • Sango Motor's (NTE INEN 2204) • Contacto Directo: 0998867578
       </p>
     </div>
   </main>
@@ -94,11 +94,11 @@
           Mantenimiento Automotriz de <span class="text-orange-500">Precisión</span>
         </h2>
         <p class="text-slate-300 text-sm md:text-base leading-relaxed">
-          Agenda tu cita en línea seleccionando <strong>uno o varios mantenimientos simultáneos (más opción Otros)</strong>, recibe tu <strong>proforma detallada por WhatsApp para aprobar o rechazar</strong> y sigue el avance de tu vehículo en tiempo real desde tu celular.
+          Agenda tu cita de ingreso al taller, recibe tu <strong>diagnóstico y proforma real tras inspección física</strong> directamente desde nuestro WhatsApp oficial (<strong>0998867578</strong>), aprueba los trabajos y sigue el avance desde tu celular.
         </p>
         <div class="flex flex-col sm:flex-row gap-3 pt-2">
           <a href="#seccionAgendar" class="text-center px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition shadow-lg shadow-orange-500/20">
-            📅 Agendar y Cotizar Proforma
+            📅 Agendar Ingreso para Diagnóstico
           </a>
           <a href="#seccionConsulta" class="text-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 transition">
             🔍 Consultar Avance por Placa
@@ -153,23 +153,23 @@
             <span class="font-bold text-orange-400 text-sm">6. Latonería y Pintura</span>
             <span class="text-[11px] bg-slate-800 px-2 py-0.5 rounded text-sky-300 font-semibold">⏱ 8h 00m • Bahía 9</span>
           </div>
-          <p class="text-xs text-slate-400">Cabina presurizada con filtros retenedores de compuestos orgánicos volátiles (COV).</p>
+          <p class="text-xs text-slate-400">Cabina presurizada con filtros retenedores de compuestos orgánicos volátiles (COV). Cotización según magnitud de daño.</p>
         </div>
       </div>
     </section>
 
-    <!-- FORMULARIO AGENDAR + PROFORMA EN VIVO + CONSULTAR -->
+    <!-- FORMULARIO AGENDAR + CONSULTAR -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
       
-      <!-- FORMULARIO DE AGENDAMIENTO -->
+      <!-- FORMULARIO DE AGENDAMIENTO (SIN COBRAR PROFORMA ADELANTADA) -->
       <section id="seccionAgendar" class="lg:col-span-2 glass-card rounded-2xl p-5 sm:p-6 space-y-5">
         <div class="border-b border-slate-800 pb-3 flex flex-wrap justify-between items-center gap-2">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-white">Agendar Mantenimiento y Generar Proforma</h3>
-            <p class="text-xs text-slate-400 mt-1">Puedes marcar <strong>varios tipos de mantenimiento a la vez</strong> o elegir <strong>Otros</strong>.</p>
+            <h3 class="text-lg sm:text-xl font-bold text-white">Agendar Cita de Ingreso y Evaluación Técnica</h3>
+            <p class="text-xs text-slate-400 mt-1">Selecciona los servicios requeridos. El taller evaluará físicamente tu vehículo antes de emitir la proforma.</p>
           </div>
-          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-            Multiservicio • USD Ecuador
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/30">
+            1° Inspección → 2° Proforma Real
           </span>
         </div>
 
@@ -182,7 +182,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Teléfono WhatsApp (Ecuador 10 dígitos) *</label>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Teléfono WhatsApp del Cliente (10 dígitos) *</label>
               <input type="tel" id="clienteWhatsapp" maxlength="10" placeholder="Ej: 0991234567" class="w-full px-3.5 py-2.5 rounded-xl input-dark text-sm" />
               <p id="errWhatsapp" class="text-xs text-red-400 mt-1 hidden">Debe iniciar con 09 y tener exactamente 10 dígitos numéricos.</p>
             </div>
@@ -219,7 +219,7 @@
           <div class="space-y-2">
             <div class="flex flex-wrap justify-between items-center gap-1">
               <label class="block text-xs font-semibold text-slate-300">
-                Tipo(s) de Mantenimiento (Puedes seleccionar uno o varios) *
+                Tipo(s) de Mantenimiento o Evaluación Requerida *
               </label>
               <span id="contadorServicios" class="text-[11px] font-bold text-orange-400">0 seleccionados</span>
             </div>
@@ -232,7 +232,7 @@
                     <div class="text-xs font-bold text-white">🛠 Mecánica Rápida (ABC 10k)</div>
                     <div class="text-[11px] text-slate-400">Aceite sintético, filtros aire/aceite</div>
                   </div>
-                  <span class="text-[11px] font-semibold text-sky-400 whitespace-nowrap">1h 30m</span>
+                  <span class="text-[11px] font-semibold text-sky-400 whitespace-nowrap">~1h 30m</span>
                 </div>
               </label>
 
@@ -243,7 +243,7 @@
                     <div class="text-xs font-bold text-white">💻 Diagnóstico Electrónico</div>
                     <div class="text-[11px] text-slate-400">OBD-II, inyectores, gases INEN 2204</div>
                   </div>
-                  <span class="text-[11px] font-semibold text-sky-400 whitespace-nowrap">2h 00m</span>
+                  <span class="text-[11px] font-semibold text-sky-400 whitespace-nowrap">~2h 00m</span>
                 </div>
               </label>
 
@@ -254,7 +254,7 @@
                     <div class="text-xs font-bold text-white">🛑 Frenos y Suspensión</div>
                     <div class="text-[11px] text-slate-400">Pastillas, líquido DOT-4, alineación</div>
                   </div>
-                  <span class="text-[11px] font-semibold text-sky-400 whitespace-nowrap">2h 30m</span>
+                  <span class="text-[11px] font-semibold text-sky-400 whitespace-nowrap">~2h 30m</span>
                 </div>
               </label>
 
@@ -265,7 +265,7 @@
                     <div class="text-xs font-bold text-white">⚙️ Mecánica Especializada</div>
                     <div class="text-[11px] text-slate-400">Kit distribución, bomba agua, motor</div>
                   </div>
-                  <span class="text-[11px] font-semibold text-sky-400 whitespace-nowrap">4h 30m</span>
+                  <span class="text-[11px] font-semibold text-sky-400 whitespace-nowrap">~4h 30m</span>
                 </div>
               </label>
 
@@ -274,9 +274,9 @@
                 <div class="srv-box p-3 rounded-xl border border-slate-700 bg-[#090f1d] hover:border-slate-500 transition flex items-start justify-between gap-2">
                   <div>
                     <div class="text-xs font-bold text-white">🔨 Colisiones</div>
-                    <div class="text-[11px] text-slate-400">Enderezada estructural y cuadratura</div>
+                    <div class="text-[11px] text-slate-400">Evaluación estructural y cuadratura</div>
                   </div>
-                  <span class="text-[11px] font-semibold text-sky-400 whitespace-nowrap">6h 00m</span>
+                  <span class="text-[11px] font-semibold text-amber-400 whitespace-nowrap">Previa Insp.</span>
                 </div>
               </label>
 
@@ -285,9 +285,9 @@
                 <div class="srv-box p-3 rounded-xl border border-slate-700 bg-[#090f1d] hover:border-slate-500 transition flex items-start justify-between gap-2">
                   <div>
                     <div class="text-xs font-bold text-white">🎨 Latonería y Pintura</div>
-                    <div class="text-[11px] text-slate-400">Cabina presurizada con filtros COV</div>
+                    <div class="text-[11px] text-slate-400">Golpe leve, paño puntual o cabina COV</div>
                   </div>
-                  <span class="text-[11px] font-semibold text-sky-400 whitespace-nowrap">8h 00m</span>
+                  <span class="text-[11px] font-semibold text-amber-400 whitespace-nowrap">Previa Insp.</span>
                 </div>
               </label>
 
@@ -296,41 +296,41 @@
                 <div class="srv-box p-3 rounded-xl border border-slate-700 bg-[#090f1d] hover:border-slate-500 transition flex items-center justify-between gap-2">
                   <div>
                     <div class="text-xs font-bold text-orange-400">➕ Otros / Servicio Personalizado</div>
-                    <div class="text-[11px] text-slate-400">Escribe un mantenimiento adicional (Ej: Embrague, A/C, Alternador, Batería)</div>
+                    <div class="text-[11px] text-slate-400">Describe el problema o requerimiento específico de tu vehículo</div>
                   </div>
-                  <span class="text-[11px] font-semibold text-sky-400 whitespace-nowrap">+ 1h 30m</span>
+                  <span class="text-[11px] font-semibold text-sky-400 whitespace-nowrap">A evaluar</span>
                 </div>
               </label>
             </div>
 
             <div id="boxOtrosDetalle" class="hidden pt-1">
               <label class="block text-xs font-semibold text-orange-400 mb-1">Describe el servicio adicional ("Otros") *</label>
-              <input type="text" id="inputOtrosDetalle" placeholder="Ej: Cambio de kit de embrague, carga de aire acondicionado..."
+              <input type="text" id="inputOtrosDetalle" placeholder="Ej: Pequeño hundido en puerta derecha, ruido en embrague..."
                 class="w-full px-3.5 py-2.5 rounded-xl input-dark text-sm border-orange-500/50" />
               <p id="errOtrosDetalle" class="text-xs text-red-400 mt-1 hidden">Por favor describe qué servicio adicional necesitas en "Otros".</p>
             </div>
 
-            <p id="errServicio" class="text-xs text-red-400 mt-1 hidden">Selecciona al menos un tipo de mantenimiento.</p>
+            <p id="errServicio" class="text-xs text-red-400 mt-1 hidden">Selecciona al menos un tipo de servicio.</p>
           </div>
 
           <!-- FECHA Y HORA DE INGRESO -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-900/80 p-4 rounded-xl border border-slate-800">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Fecha de Ingreso *</label>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Fecha de Ingreso al Taller *</label>
               <input type="date" id="citaFecha" class="w-full px-3.5 py-2.5 rounded-xl input-dark text-sm" />
               <p id="errFecha" class="text-xs text-red-400 mt-1 hidden">Selecciona una fecha válida.</p>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Hora de Ingreso al Taller *</label>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Hora de Ingreso *</label>
               <input type="time" id="citaHoraIngreso" value="10:30" min="07:30" max="17:30" class="w-full px-3.5 py-2.5 rounded-xl input-dark text-sm font-bold" />
               <p id="errHora" class="text-xs text-red-400 mt-1 hidden">Horario taller: 07:30 a 17:30.</p>
             </div>
 
             <div class="flex flex-col justify-center bg-[#090f1d] px-3.5 py-2.5 rounded-xl border border-sky-500/30">
-              <span class="text-[11px] text-slate-400 uppercase font-semibold">⏱ Tiempo Acumulado y Entrega</span>
+              <span class="text-[11px] text-slate-400 uppercase font-semibold">📋 Flujo de Cotización</span>
               <div id="resumenTiempoEntrega" class="text-xs font-bold text-sky-400 mt-0.5">
-                Marca uno o más servicios
+                Proforma tras inspección física
               </div>
             </div>
           </div>
@@ -341,69 +341,38 @@
             <p id="alertaPreventivaTexto" class="text-xs leading-relaxed"></p>
           </div>
 
-          <!-- PROFORMA EN VIVO -->
-          <div id="proformaLiveBox" class="hidden rounded-2xl border border-orange-500/40 bg-[#0b1326] p-4 space-y-3">
-            <div class="flex flex-wrap justify-between items-center border-b border-slate-800 pb-2 gap-2">
-              <div>
-                <h4 class="text-sm font-extrabold text-orange-400 uppercase tracking-wide">🧾 Proforma Combinada de Repuestos y Mano de Obra</h4>
-                <p id="proformaSubtitulo" class="text-[11px] text-slate-400"></p>
-              </div>
-              <span id="proformaDuracionBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30"></span>
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs min-w-[420px]">
-                <thead>
-                  <tr class="text-slate-400 border-b border-slate-800">
-                    <th class="py-1.5">Cant.</th>
-                    <th class="py-1.5">Repuesto Cotidiano / Servicio</th>
-                    <th class="py-1.5 text-right">V. Unit.</th>
-                    <th class="py-1.5 text-right">Subtotal</th>
-                  </tr>
-                </thead>
-                <tbody id="proformaItemsBody" class="divide-y divide-slate-800/60 text-slate-200"></tbody>
-              </table>
-            </div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs">
-              <div class="text-slate-400">
-                * Incluye gestión ambiental de residuos peligrosos (NTE INEN 2204).
-              </div>
-              <div class="text-right space-y-0.5">
-                <div>Subtotal: <strong id="profSubtotal" class="text-slate-200">$0.00</strong></div>
-                <div>IVA (15% Ecuador): <strong id="profIva" class="text-slate-200">$0.00</strong></div>
-                <div class="text-sm font-extrabold text-emerald-400">TOTAL PROFORMA: <span id="profTotal">$0.00</span></div>
-              </div>
-            </div>
+          <!-- AVISO TRANSPARENTE DE INSPECCIÓN PREVIA (SIN PROFORMA ADELANTADA) -->
+          <div class="rounded-xl border border-amber-500/30 bg-amber-950/20 p-3.5 text-xs text-amber-200/90 leading-relaxed">
+            🔍 <strong>Política de Precio Justo Sango Motor's:</strong> No emitimos cobros estimados sin revisar el vehículo. Al ingresar tu auto, nuestro equipo técnico realizará el diagnóstico físico en estación (ej. lectura con escáner OBD-II o evaluación real de desgaste de componentes) y te enviará la <strong>Proforma Exacta a tu WhatsApp</strong> para que tú decidas si apruebas o rechazas.
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Observaciones Generales (Opcional)</label>
-            <input type="text" id="citaNotas" placeholder="Ej: Revisión previa a RTV, entregar repuestos cambiados..." class="w-full px-3.5 py-2.5 rounded-xl input-dark text-sm" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Detalle del Daño o Solicitud del Cliente *</label>
+            <input type="text" id="citaNotas" placeholder="Ej: Pequeño hundido en guardafango delantero izquierdo, solo enderezado puntual..." class="w-full px-3.5 py-2.5 rounded-xl input-dark text-sm" />
           </div>
 
           <div class="pt-2">
             <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition shadow-lg shadow-orange-500/20">
-              ✅ Generar Proforma y Enviar a WhatsApp para Aprobación
+              📅 Confirmar Cita de Ingreso y Solicitar Inspección
             </button>
           </div>
         </form>
 
-        <!-- COMPROBANTE GENERADO -->
+        <!-- COMPROBANTE DE CITA AGENDADA -->
         <div id="comprobanteCita" class="hidden bg-emerald-950/50 border border-emerald-500/40 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-emerald-400 font-extrabold text-base">🧾 ¡Proforma Enviada para Aprobación!</span>
+            <span class="text-emerald-400 font-extrabold text-base">✅ ¡Cita de Ingreso Registrada!</span>
             <span id="compCodigo" class="text-xs font-mono bg-emerald-900/80 text-emerald-200 px-2.5 py-1 rounded-lg border border-emerald-500/30"></span>
           </div>
           <p id="compResumen" class="text-xs text-slate-200 leading-relaxed"></p>
           <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
             <a id="btnAbrirWhatsapp" href="#" target="_blank" rel="noopener noreferrer"
               class="text-center inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow">
-              📲 Abrir Proforma y Link en WhatsApp
+              📲 Enviar Confirmación de Cita al Taller (0998867578)
             </a>
-            <button type="button" onclick="verProformaUltima()"
-              class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs transition">
-              🧾 Ver / Imprimir Prefactura
+            <button type="button" onclick="verOrdenUltima()"
+              class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition">
+              📄 Ver Orden de Recepción
             </button>
           </div>
         </div>
@@ -436,8 +405,8 @@
         <button onclick="cerrarModalPin()" class="text-slate-400 hover:text-white text-sm">✕</button>
       </div>
       <p class="text-xs text-slate-400 leading-relaxed">
-        Ingresa el PIN del Jefe de Taller para gestionar las 9 estaciones, aprobar órdenes y notificar clientes. <br>
-        <span class="text-orange-400 font-semibold">(PIN Demo Proyecto: 2204)</span>
+        Ingresa el PIN del Jefe de Taller para evaluar vehículos, armar proformas personalizadas y gestionar las 9 estaciones. <br>
+        <span class="text-orange-400 font-semibold">(PIN Taller: 2204)</span>
       </p>
       <input type="password" id="inputPinTaller" maxlength="6" placeholder="••••"
         class="w-full px-4 py-2.5 rounded-xl input-dark text-center text-lg font-bold tracking-widest" />
@@ -449,13 +418,93 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL CONSTRUCTOR DE PROFORMA REAL (JEFE DE TALLER) ==================== -->
+  <div id="modalConstructorProforma" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="glass-card rounded-2xl max-w-3xl w-full p-5 sm:p-6 space-y-4 border-slate-700 my-6">
+      <div class="flex justify-between items-start border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-orange-400">🧾 Elaborar Proforma Real tras Inspección Física</h3>
+          <p id="builderSubtitulo" class="text-xs text-slate-400 mt-0.5"></p>
+        </div>
+        <button onclick="cerrarConstructorProforma()" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
+      </div>
+
+      <!-- PLANTILLAS RÁPIDAS O RUBROS A MEDIDA -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2">
+        <div class="text-[11px] font-bold text-slate-300 uppercase">⚡ Cargar Base Rápida (Luego puedes editar, borrar o agregar ítems exactos):</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="cargarPlantillaBuilder('Latonería Leve')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-amber-300 font-semibold border border-slate-700">
+            + Hundido Leve / Retoque Puntual
+          </button>
+          <button type="button" onclick="cargarPlantillaBuilder('Mecánica Rápida')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-sky-300 font-semibold border border-slate-700">
+            + ABC Mecánica Rápida
+          </button>
+          <button type="button" onclick="cargarPlantillaBuilder('Frenos y Suspensión')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-sky-300 font-semibold border border-slate-700">
+            + Frenos / Pastillas
+          </button>
+          <button type="button" onclick="cargarPlantillaBuilder('Diagnóstico Electrónico')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-sky-300 font-semibold border border-slate-700">
+            + Diagnóstico OBD-II
+          </button>
+          <button type="button" onclick="cargarPlantillaBuilder('Mecánica Especializada')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-sky-300 font-semibold border border-slate-700">
+            + Kit Distribución
+          </button>
+        </div>
+      </div>
+
+      <!-- TABLA EDITABLE DE RUBROS EXACTOS -->
+      <div class="space-y-2">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold text-white">Ítems Exactos de esta Proforma (Repuestos / Trabajos Puntuales):</span>
+          <button type="button" onclick="agregarFilaBuilder()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+            + Agregar Fila
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs min-w-[520px]">
+            <thead>
+              <tr class="text-slate-400 border-b border-slate-800">
+                <th class="py-1.5 w-16">Cant.</th>
+                <th class="py-1.5">Descripción Exacta del Trabajo o Repuesto</th>
+                <th class="py-1.5 w-28 text-right">Precio Unit. ($)</th>
+                <th class="py-1.5 w-24 text-right">Subtotal</th>
+                <th class="py-1.5 w-10 text-center"></th>
+              </tr>
+            </thead>
+            <tbody id="builderItemsBody" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TIEMPO ESTIMADO REAL + TOTALES -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Tiempo Real Estimado de Entrega</label>
+          <input type="text" id="builderTiempoEntrega" placeholder="Ej: Hoy 15:30 (2 horas)" class="w-full px-3 py-2 rounded-lg input-dark text-xs font-bold text-sky-400" />
+        </div>
+        <div class="text-right space-y-1 text-xs">
+          <div>Subtotal: <strong id="builderSubtotal" class="text-slate-200">$0.00</strong></div>
+          <div>IVA (15% Ecuador): <strong id="builderIva" class="text-slate-200">$0.00</strong></div>
+          <div class="text-base font-extrabold text-emerald-400">TOTAL PROFORMA: <span id="builderTotal">$0.00</span> USD</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-slate-800">
+        <button type="button" onclick="cerrarConstructorProforma()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancelar</button>
+        <button type="button" onclick="guardarYEnviarProformaCliente()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/20">
+          📲 Guardar Proforma Real y Enviar al WhatsApp del Cliente
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== VISTA ADMIN (JEFE DE TALLER) ==================== -->
   <main id="viewAdmin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
     
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h2 class="text-xl sm:text-2xl font-extrabold">Panel de Control — Jefe de Taller</h2>
-        <p class="text-xs text-slate-400">Gestión de 9 bahías, envío de proformas para aprobación y notificación automática de retiro por WhatsApp.</p>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Panel de Control — Jefe de Taller (Sebastián Sangoquiza)</h2>
+        <p class="text-xs text-slate-400">WhatsApp Oficial del Taller: <strong class="text-emerald-400">0998867578</strong> • Inspección física, proformas a medida y control de 9 bahías.</p>
       </div>
       <div class="flex gap-2">
         <button onclick="cargarDemo()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700">
@@ -483,14 +532,14 @@
 
     <!-- TABLA DE ÓRDENES Y CITAS -->
     <section class="glass-card rounded-2xl p-4 sm:p-6 space-y-4 overflow-x-auto">
-      <h3 class="text-base sm:text-lg font-bold">Citas Agendadas, Aprobación de Proformas y Avance</h3>
-      <table class="w-full text-left border-collapse text-xs min-w-[780px]">
+      <h3 class="text-base sm:text-lg font-bold">Vehículos Ingresados, Evaluación Física y Proformas</h3>
+      <table class="w-full text-left border-collapse text-xs min-w-[820px]">
         <thead>
           <tr class="border-b border-slate-800 text-slate-400 uppercase">
-            <th class="py-3 px-2">Código / Horario</th>
+            <th class="py-3 px-2">Código / Ingreso</th>
             <th class="py-3 px-2">Cliente / WhatsApp</th>
             <th class="py-3 px-2">Vehículo / Placa</th>
-            <th class="py-3 px-2">Servicios / Proforma</th>
+            <th class="py-3 px-2">Solicitud / Proforma</th>
             <th class="py-3 px-2">Estación</th>
             <th class="py-3 px-2">Estado del Servicio</th>
             <th class="py-3 px-2">Documentos</th>
@@ -507,7 +556,7 @@
       <div class="flex flex-wrap justify-between items-start border-b border-slate-700 pb-3 gap-2">
         <div>
           <h3 id="docTitulo" class="text-base sm:text-xl font-extrabold text-orange-500">SANGO MOTOR'S — PROFORMA / ORDEN DE TRABAJO</h3>
-          <p class="text-[11px] sm:text-xs text-slate-400">Ingeniería en Mantenimiento Automotriz • RUC: 0503984211001 • NTE INEN 2204</p>
+          <p class="text-[11px] sm:text-xs text-slate-400">Ingeniería en Mantenimiento Automotriz • Tel: 0998867578 • NTE INEN 2204</p>
         </div>
         <span id="docCodigoBadge" class="font-mono font-bold px-3 py-1 rounded bg-slate-800 text-orange-400 text-xs"></span>
       </div>
@@ -520,72 +569,43 @@
   </div>
 
   <footer class="border-t border-slate-800/80 py-5 px-4 text-center text-[11px] sm:text-xs text-slate-500">
-    Sango Motor's • Proyecto de Ingeniería Automotriz (Est. Sebastian Sangoquiza - ID: L00422068) • Cumplimiento Ambiental NTE INEN 2204
+    Sango Motor's • Proyecto de Ingeniería Automotriz (Est. Sebastián Sangoquiza - ID: L00422068) • WhatsApp Taller: 0998867578 • NTE INEN 2204
   </footer>
 
   <script>
     const PIN_TALLER = "2204";
-    const WHATSAPP_TALLER = "593991234567"; // Número recepción taller para respuesta de aprobación
+    // Tu número personal como dueño del taller (0998867578 -> 593998867578)
+    const WHATSAPP_TALLER_LOCAL = "0998867578";
+    const WHATSAPP_TALLER_INTL = "593998867578";
 
-    // --- CATÁLOGO DE MANTENIMIENTOS, TIEMPOS ESTÁNDAR Y REPUESTOS COTIDIANOS (USD) ---
-    const CATALOGO_MANTENIMIENTO = {
-      "Mecánica Rápida": {
-        duracionMin: 90,
-        items: [
-          { cant: 1, desc: "[Mec. Rápida] Galón Aceite Sintético 10W-30 / 5W-30 (4L)", unit: 34.00 },
-          { cant: 1, desc: "[Mec. Rápida] Filtro de Aceite Original / OEM", unit: 8.50 },
-          { cant: 1, desc: "[Mec. Rápida] Filtro de Aire de Motor (Prevención CO/HC)", unit: 14.00 },
-          { cant: 1, desc: "[Mec. Rápida] Arandela de cárter + Limpiador cuerpo aceleración", unit: 4.50 },
-          { cant: 1, desc: "[Mec. Rápida] Mano de Obra ABC + Gestión Aceite Usado", unit: 22.00 }
-        ]
-      },
-      "Diagnóstico Electrónico": {
-        duracionMin: 120,
-        items: [
-          { cant: 4, desc: "[Diagnóstico] Bujías de Encendido (Juego x4)", unit: 6.50 },
-          { cant: 1, desc: "[Diagnóstico] Filtro de Combustible de Línea", unit: 12.00 },
-          { cant: 1, desc: "[Diagnóstico] Limpieza de Inyectores por Ultrasonido", unit: 15.00 },
-          { cant: 1, desc: "[Diagnóstico] Escaneo OBD-II + Calibración Sensor O₂ / MAF", unit: 25.00 },
-          { cant: 1, desc: "[Diagnóstico] Prueba Analizador de Gases NTE INEN 2204", unit: 18.00 }
-        ]
-      },
-      "Frenos y Suspensión": {
-        duracionMin: 150,
-        items: [
-          { cant: 1, desc: "[Frenos] Juego Pastillas de Freno Delanteras Cerámicas", unit: 38.00 },
-          { cant: 1, desc: "[Frenos] Líquido de Frenos DOT-4 (500 ml)", unit: 9.50 },
-          { cant: 1, desc: "[Frenos] Spray Limpiador de Frenos Ecológico", unit: 6.50 },
-          { cant: 1, desc: "[Frenos] Alineación Computarizada y Balanceo (4 ruedas)", unit: 24.00 },
-          { cant: 1, desc: "[Frenos] Mano de Obra Mantenimiento de Frenos", unit: 28.00 }
-        ]
-      },
-      "Mecánica Especializada": {
-        duracionMin: 270,
-        items: [
-          { cant: 1, desc: "[Mec. Especializada] Kit de Distribución (Banda + Templador)", unit: 95.00 },
-          { cant: 1, desc: "[Mec. Especializada] Bomba de Agua + Empaque", unit: 48.00 },
-          { cant: 1, desc: "[Mec. Especializada] Galón Refrigerante Orgánico 50/50", unit: 16.00 },
-          { cant: 1, desc: "[Mec. Especializada] Banda de Accesorios (Alternador / A/C)", unit: 18.00 },
-          { cant: 1, desc: "[Mec. Especializada] Mano de Obra Sincronización Motor", unit: 75.00 }
-        ]
-      },
-      "Colisiones": {
-        duracionMin: 360,
-        items: [
-          { cant: 1, desc: "[Colisiones] Kit Grapas, Soportes y Absorbedor de Impacto", unit: 32.00 },
-          { cant: 1, desc: "[Colisiones] Masilla Poliéster y Sellador de Carrocería", unit: 24.00 },
-          { cant: 1, desc: "[Colisiones] Mano de Obra Enderezada en Banco y Cuadratura", unit: 110.00 }
-        ]
-      },
-      "Latonería y Pintura": {
-        duracionMin: 480,
-        items: [
-          { cant: 1, desc: "[Pintura] Pintura Bicapa Poliuretano + Barniz Altos Sólidos", unit: 68.00 },
-          { cant: 1, desc: "[Pintura] Primer Anticorrosivo, Lijas y Solvente Controlado", unit: 26.00 },
-          { cant: 1, desc: "[Pintura] Uso de Cabina Presurizada con Filtros COV", unit: 35.00 },
-          { cant: 1, desc: "[Pintura] Mano de Obra Preparación, Pintado y Pulido", unit: 95.00 }
-        ]
-      }
+    // --- PLANTILLAS BASE PARA EL JEFE DE TALLER (TOTALMENTE EDITABLES SEGÚN INSPECCIÓN REAL) ---
+    const PLANTILLAS_TALLER = {
+      "Latonería Leve": [
+        { cant: 1, desc: "Desabollado puntual sin daño de pintura (Varillaje / Ventosa)", unit: 25.00 },
+        { cant: 1, desc: "Pulido y abrillantado localizado de panel afectado", unit: 15.00 }
+      ],
+      "Mecánica Rápida": [
+        { cant: 1, desc: "Galón Aceite Sintético 10W-30 / 5W-30 (4L)", unit: 34.00 },
+        { cant: 1, desc: "Filtro de Aceite Original / OEM", unit: 8.50 },
+        { cant: 1, desc: "Filtro de Aire de Motor", unit: 14.00 },
+        { cant: 1, desc: "Mano de Obra ABC + Segregación Aceite NTE INEN 2204", unit: 20.00 }
+      ],
+      "Diagnóstico Electrónico": [
+        { cant: 1, desc: "Escaneo Computarizado OBD-II + Lectura Sensores", unit: 25.00 },
+        { cant: 1, desc: "Limpieza de Inyectores por Ultrasonido", unit: 20.00 },
+        { cant: 1, desc: "Análisis de Gases CO/HC bajo NTE INEN 2204", unit: 15.00 }
+      ],
+      "Frenos y Suspensión": [
+        { cant: 1, desc: "Juego Pastillas de Freno Delanteras Cerámicas", unit: 38.00 },
+        { cant: 1, desc: "Líquido de Frenos DOT-4 (500 ml)", unit: 9.50 },
+        { cant: 1, desc: "Mano de Obra Mantenimiento y Purga de Frenos", unit: 25.00 }
+      ],
+      "Mecánica Especializada": [
+        { cant: 1, desc: "Kit de Distribución (Banda + Templador)", unit: 95.00 },
+        { cant: 1, desc: "Bomba de Agua + Empaque", unit: 48.00 },
+        { cant: 1, desc: "Galón Refrigerante Orgánico 50/50", unit: 16.00 },
+        { cant: 1, desc: "Mano de Obra Sincronización de Motor", unit: 75.00 }
+      ]
     };
 
     const ESTACIONES = [
@@ -600,11 +620,18 @@
       { id: 9, nombre: "Bahía 9", esp: "Latonería y Pintura", env: "Cabina filtrada de vapores COV" }
     ];
 
-    function formatearDuracion(totalMin) {
-      const h = Math.floor(totalMin / 60);
-      const m = totalMin % 60;
-      const hrsDecimal = (totalMin / 60).toFixed(1);
-      return `${h}h ${String(m).padStart(2, '0')}m (${hrsDecimal} hrs)`;
+    function construirObjetoProforma(itemsArray) {
+      let subtotal = 0;
+      const items = itemsArray.map(it => {
+        const cant = parseFloat(it.cant) || 1;
+        const unit = parseFloat(it.unit) || 0;
+        const sub = cant * unit;
+        subtotal += sub;
+        return { cant, desc: it.desc, unit, sub };
+      });
+      const iva = subtotal * 0.15;
+      const total = subtotal + iva;
+      return { items, subtotal, iva, total };
     }
 
     // --- LINK EXCLUSIVO PARA EL CELULAR DEL CLIENTE ---
@@ -614,11 +641,11 @@
         ? baseUrl
         : 'https://sebassangoquiza10-glitch.github.io/sango-motors/';
 
-      const totalVal = c.proforma ? c.proforma.total.toFixed(2) : "0.00";
-      const subVal = c.proforma ? c.proforma.subtotal.toFixed(2) : "0.00";
-      const ivaVal = c.proforma ? c.proforma.iva.toFixed(2) : "0.00";
-      // Codificamos lista compacta de ítems para mostrarla en el móvil del cliente
-      const itemsCompact = c.proforma
+      const tieneProforma = c.proforma && c.proforma.items && c.proforma.items.length > 0;
+      const totalVal = tieneProforma ? c.proforma.total.toFixed(2) : "0.00";
+      const subVal = tieneProforma ? c.proforma.subtotal.toFixed(2) : "0.00";
+      const ivaVal = tieneProforma ? c.proforma.iva.toFixed(2) : "0.00";
+      const itemsCompact = tieneProforma
         ? c.proforma.items.map(i => `${i.cant}x ${i.desc} ($${i.sub.toFixed(2)})`).join('||')
         : '';
 
@@ -632,7 +659,7 @@
         est: c.estado,
         bahia: c.bahia ? `Bahía ${c.bahia}` : 'Por asignar',
         ing: c.horaIngreso || '10:30',
-        ent: c.horaEntrega || '15:00',
+        ent: c.horaEntrega || 'Tras inspección',
         sub: subVal,
         iva: ivaVal,
         tot: totalVal,
@@ -641,74 +668,8 @@
       return `${urlBaseLimpia}?${params.toString()}`;
     }
 
-    function calcularEntrega(horaIngresoStr, duracionMin) {
-      if (!horaIngresoStr || !duracionMin) return null;
-      const [hh, mm] = horaIngresoStr.split(':').map(Number);
-      const totalMinInicio = hh * 60 + mm;
-      const totalMinFin = totalMinInicio + duracionMin;
-
-      const cierreTallerMin = 18 * 60 + 30;
-      let diaSiguiente = false;
-      let minFinales = totalMinFin;
-
-      if (totalMinFin > cierreTallerMin) {
-        diaSiguiente = true;
-        const excedente = totalMinFin - cierreTallerMin;
-        minFinales = (8 * 60) + excedente;
-      }
-
-      const finH = String(Math.floor(minFinales / 60) % 24).padStart(2, '0');
-      const finM = String(minFinales % 60).padStart(2, '0');
-      const horaEntrega = `${finH}:${finM}`;
-      return {
-        horaIngreso: horaIngresoStr,
-        horaEntrega,
-        diaSiguiente,
-        textoEntrega: diaSiguiente ? `${horaEntrega} (día siguiente laborable)` : `${horaEntrega} (mismo día)`
-      };
-    }
-
-    function calcularProformaMultiple(listaServicios, textoOtros = "") {
-      if (!listaServicios || listaServicios.length === 0) return null;
-
-      let duracionMinTotal = 0;
-      let subtotal = 0;
-      const itemsCombinados = [];
-
-      listaServicios.forEach(srv => {
-        if (srv === "Otros") {
-          duracionMinTotal += 90;
-          const descOtros = textoOtros.trim()
-            ? `[Otros] Servicio Personalizado: ${textoOtros.trim()}`
-            : `[Otros] Diagnóstico y Mano de Obra Servicio Personalizado`;
-          const unitOtros = 35.00;
-          subtotal += unitOtros;
-          itemsCombinados.push({ cant: 1, desc: descOtros, unit: unitOtros, sub: unitOtros });
-        } else if (CATALOGO_MANTENIMIENTO[srv]) {
-          const data = CATALOGO_MANTENIMIENTO[srv];
-          duracionMinTotal += data.duracionMin;
-          data.items.forEach(it => {
-            const sub = it.cant * it.unit;
-            subtotal += sub;
-            itemsCombinados.push({ ...it, sub });
-          });
-        }
-      });
-
-      const iva = subtotal * 0.15;
-      const total = subtotal + iva;
-      return {
-        duracionMin: duracionMinTotal,
-        duracionTexto: formatearDuracion(duracionMinTotal),
-        items: itemsCombinados,
-        subtotal,
-        iva,
-        total
-      };
-    }
-
     const hoyISO = new Date().toISOString().split('T')[0];
-    let citas = JSON.parse(localStorage.getItem('sango_motors_citas_v7')) || [
+    let citas = JSON.parse(localStorage.getItem('sango_motors_citas_v8')) || [
       {
         codigo: "SM-1001",
         nombre: "Ing. Marco Andrade",
@@ -717,29 +678,28 @@
         modelo: "Toyota Hilux",
         anio: 2021,
         km: 50000,
-        serviciosLista: ["Mecánica Especializada"],
-        especialidad: "Mecánica Especializada",
+        serviciosLista: ["Latonería y Pintura"],
+        especialidad: "Latonería y Pintura",
         fecha: hoyISO,
         horaIngreso: "10:30",
-        horaEntrega: "15:00 (mismo día)",
-        duracionTexto: "4h 30m (4.5 hrs)",
-        proforma: calcularProformaMultiple(["Mecánica Especializada"]),
-        alerta: "Mantenimiento Mayor (50,000 km) + Control CO < 1.0%",
-        notas: "Revisión técnica vehicular",
-        bahia: 3,
-        estado: "En Proceso",
+        horaEntrega: "Hoy 13:00 (2 horas)",
+        proforma: construirObjetoProforma(PLANTILLAS_TALLER["Latonería Leve"]),
+        alerta: "Inspección Preventiva (50,000 km)",
+        notas: "Pequeño hundido en puerta delantera derecha, sin daño de pintura",
+        bahia: 9,
+        estado: "Proforma Lista (Por Aprobar)",
         notificadoListo: false,
-        residuos: "Refrigerante usado y kit distribución reemplazado"
+        residuos: "Sin generación de solventes COV (desabollado en frío)"
       }
     ];
 
     function guardarCitas() {
-      localStorage.setItem('sango_motors_citas_v7', JSON.stringify(citas));
+      localStorage.setItem('sango_motors_citas_v8', JSON.stringify(citas));
     }
 
     let datosMovilActuales = null;
 
-    // --- VISTA MÓVIL EXCLUSIVA PARA EL CLIENTE (PROFORMA + APROBACIÓN + AVANCE) ---
+    // --- VISTA MÓVIL EXCLUSIVA PARA EL CLIENTE ---
     function renderVistaSeguimientoMovil(datos) {
       datosMovilActuales = datos;
       document.getElementById('mainNavButtons').classList.add('hidden');
@@ -749,13 +709,37 @@
       document.getElementById('viewAdmin').classList.add('hidden');
       document.getElementById('viewSeguimientoMovil').classList.remove('hidden');
 
-      const esEsperandoAprobacion = datos.estado === "Esperando Aprobación";
+      const esEnInspeccion = datos.estado === "En Inspección Física";
+      const esPorAprobar = datos.estado === "Proforma Lista (Por Aprobar)";
       const esRechazado = datos.estado === "Rechazado por Cliente";
       const esFinalizado = datos.estado === "Finalizado";
       const esEnProceso = datos.estado === "En Proceso";
 
-      // Paso 1: Si está esperando aprobación de proforma, el cliente ve el detalle y decide si acepta o rechaza
-      if (esEsperandoAprobacion) {
+      // Caso A: El vehículo recién ingresó y está en inspección física (aún no hay proforma)
+      if (esEnInspeccion) {
+        document.getElementById('tarjetaSeguimientoMovil').innerHTML = `
+          <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono text-orange-400 font-bold">ORDEN ${datos.codigo}</span>
+              <h2 class="text-xl font-extrabold text-white mt-0.5">${datos.placa}</h2>
+              <p class="text-xs text-slate-400">${datos.modelo} • ${datos.nombre}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full border text-[11px] font-extrabold bg-sky-500/20 text-sky-400 border-sky-500/40">
+              En Inspección Física
+            </span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-200 text-xs space-y-2 leading-relaxed">
+            <div class="font-bold text-sm">🔍 Evaluando tu vehículo en el taller</div>
+            <p>Estamos revisando físicamente el requerimiento de <strong>${datos.especialidad}</strong> para darte un presupuesto justo y exacto (sin cobros innecesarios).</p>
+            <p class="text-sky-300 font-semibold">En cuanto terminemos la revisión, te llegará tu Proforma Oficial por WhatsApp para que la apruebes.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Caso B: El taller ya inspeccionó y envió la proforma exacta -> Cliente acepta o rechaza
+      if (esPorAprobar) {
         const listaItemsHtml = datos.itemsList && datos.itemsList.length > 0
           ? datos.itemsList.map(linea => `<li class="py-1.5 border-b border-slate-800/80 text-slate-200">• ${linea}</li>`).join('')
           : `<li class="py-1.5 text-slate-300">• ${datos.especialidad}</li>`;
@@ -768,20 +752,20 @@
               <p class="text-xs text-slate-400">${datos.modelo} • ${datos.nombre}</p>
             </div>
             <span class="px-2.5 py-1 rounded-full border text-[11px] font-extrabold bg-orange-500/20 text-orange-400 border-orange-500/40">
-              Pendiente de Aprobación
+              Por Aprobar
             </span>
           </div>
 
           <div class="p-3.5 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-200 text-xs leading-relaxed">
-            🧾 <strong>Revisa tu Proforma de Mantenimiento:</strong> Confirma si deseas aprobar los repuestos y tiempos detallados para iniciar el trabajo en tu vehículo.
+            🧾 <strong>Proforma tras Inspección Física:</strong> Revisa el detalle exacto de los trabajos cotizados para tu vehículo y confirma si autorizas iniciar.
           </div>
 
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2 text-xs">
-            <div class="font-bold text-orange-400 uppercase text-[11px]">Detalle de Repuestos y Mano de Obra</div>
+            <div class="font-bold text-orange-400 uppercase text-[11px]">Detalle Exacto Cotizado</div>
             <ul class="space-y-0.5 text-[11px]">${listaItemsHtml}</ul>
             <div class="pt-2 border-t border-slate-800 space-y-1 text-right">
               <div class="text-slate-400">Subtotal: <strong class="text-slate-200">$${datos.subtotal}</strong> | IVA (15%): <strong class="text-slate-200">$${datos.iva}</strong></div>
-              <div class="text-base font-extrabold text-emerald-400">TOTAL PROFORMA: $${datos.total} USD</div>
+              <div class="text-base font-extrabold text-emerald-400">TOTAL A APROBAR: $${datos.total} USD</div>
             </div>
           </div>
 
@@ -804,7 +788,7 @@
         return;
       }
 
-      // Paso 2: Si el cliente rechazó la proforma
+      // Caso C: Si el cliente rechazó la proforma
       if (esRechazado) {
         document.getElementById('tarjetaSeguimientoMovil').innerHTML = `
           <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-3">
@@ -819,7 +803,7 @@
           </div>
           <div class="p-4 rounded-xl bg-red-950/40 border border-red-500/30 text-red-200 text-xs space-y-2 leading-relaxed">
             <div class="font-bold text-sm">❌ Has rechazado esta proforma</div>
-            <p>No se realizará ningún trabajo ni cobro en tu vehículo sin tu autorización previa. Si deseas re-cotizar o aprobarla más tarde, puedes hacerlo aquí:</p>
+            <p>No realizaremos ningún trabajo ni cobro en tu vehículo sin tu autorización previa. Si deseas aprobarla más tarde, puedes hacerlo aquí:</p>
           </div>
           <button type="button" onclick="responderProformaCliente(true)"
             class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
@@ -829,7 +813,7 @@
         return;
       }
 
-      // Paso 3: Vista pura de avance en tiempo real (cuando ya está Aprobado, En Proceso o Finalizado)
+      // Caso D: Vista pura de avance en tiempo real (Aprobado, En Proceso o Finalizado)
       const progresoPct = esFinalizado ? "100%" : esEnProceso ? "65%" : "30%";
       const progresoColor = esFinalizado ? "bg-emerald-500" : esEnProceso ? "bg-amber-500" : "bg-sky-500";
       const badgeClase = esFinalizado
@@ -850,7 +834,7 @@
               🔧 <strong>Vehículo en intervención técnica</strong> en ${datos.bahia}. Te avisaremos por WhatsApp apenas concluya.
              </div>`
           : `<div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs">
-              ✅ <strong>Proforma Aprobada.</strong> Tu vehículo está programado para ingresar a estación de trabajo.
+              ✅ <strong>Proforma Aprobada.</strong> Tu vehículo está ingresando a estación de trabajo.
              </div>`;
 
       const idxLocal = citas.findIndex(c => c.placa === datos.placa);
@@ -919,40 +903,38 @@
       `;
     }
 
-    // --- RESPUESTA DEL CLIENTE A LA PROFORMA (ACEPTA O RECHAZA) ---
+    // --- RESPUESTA DEL CLIENTE A LA PROFORMA -> VA DIRECTO A TU NÚMERO PERSONAL (0998867578) ---
     function responderProformaCliente(acepta) {
       if (!datosMovilActuales) return;
 
       const nuevoEstado = acepta ? "Aprobado por Cliente" : "Rechazado por Cliente";
       datosMovilActuales.estado = nuevoEstado;
 
-      // Sincroniza si existe en memoria local
       const idxLocal = citas.findIndex(c => c.placa === datosMovilActuales.placa);
       if (idxLocal !== -1) {
         citas[idxLocal].estado = nuevoEstado;
         guardarCitas();
       }
 
-      // Actualiza la URL del navegador para mantener el nuevo estado
       const urlAct = new URL(window.location.href);
       urlAct.searchParams.set('est', nuevoEstado);
       window.history.replaceState({}, '', urlAct.toString());
 
       renderVistaSeguimientoMovil(datosMovilActuales);
 
-      // Notifica al taller por WhatsApp la decisión del cliente
+      // Envía la respuesta del cliente directo a TU número personal (593998867578)
       const textoRespuesta = acepta
         ? `\u{2705} *PROFORMA APROBADA — SANGO MOTOR'S*\n` +
-          `Hola taller, soy *${datosMovilActuales.nombre}*.\n` +
+          `Hola Sebastián, soy *${datosMovilActuales.nombre}*.\n` +
           `\u{1F4CC} *Orden:* ${datosMovilActuales.codigo} | *Placa:* ${datosMovilActuales.placa}\n` +
           `\u{1F4B5} *Total Aprobado:* $${datosMovilActuales.total} USD\n` +
-          `Autorizo iniciar los trabajos de *${datosMovilActuales.especialidad}*.`
+          `Autorizo iniciar los trabajos en mi vehículo.`
         : `\u{274C} *PROFORMA RECHAZADA — SANGO MOTOR'S*\n` +
-          `Hola taller, soy *${datosMovilActuales.nombre}*.\n` +
+          `Hola Sebastián, soy *${datosMovilActuales.nombre}*.\n` +
           `\u{1F4CC} *Orden:* ${datosMovilActuales.codigo} | *Placa:* ${datosMovilActuales.placa}\n` +
           `Por el momento *NO apruebo* la proforma por $${datosMovilActuales.total} USD. Solicito revisión.`;
 
-      window.open(`https://wa.me/${WHATSAPP_TALLER}?text=${encodeURIComponent(textoRespuesta)}`, '_blank');
+      window.open(`https://wa.me/${WHATSAPP_TALLER_INTL}?text=${encodeURIComponent(textoRespuesta)}`, '_blank');
     }
 
     function handleLogoClick() {
@@ -1014,7 +996,7 @@
       return Array.from(checksServicios).filter(ch => ch.checked).map(ch => ch.value);
     }
 
-    function actualizarCotizadorEnVivo() {
+    function actualizarSeleccionServicios() {
       const seleccionados = obtenerServiciosSeleccionados();
       document.getElementById('contadorServicios').textContent = `${seleccionados.length} seleccionado(s)`;
 
@@ -1024,56 +1006,12 @@
         boxOtrosDetalle.classList.add('hidden');
         document.getElementById('errOtrosDetalle').classList.add('hidden');
       }
-
-      const horaIn = inputHoraIngreso.value;
-      const resumenTiempo = document.getElementById('resumenTiempoEntrega');
-      const profBox = document.getElementById('proformaLiveBox');
-
-      if (seleccionados.length === 0) {
-        resumenTiempo.textContent = "Marca uno o más servicios";
-        profBox.classList.add('hidden');
-        return;
-      }
-
-      const prof = calcularProformaMultiple(seleccionados, inputOtrosDetalle.value);
-      const tiempo = calcularEntrega(horaIn, prof.duracionMin);
-
-      if (tiempo) {
-        resumenTiempo.innerHTML = `${prof.duracionTexto}<br><span class="text-emerald-400">Listo aprox: ${tiempo.textoEntrega}</span>`;
-      } else {
-        resumenTiempo.textContent = prof.duracionTexto;
-      }
-
-      const nombresMostrar = seleccionados.map(s =>
-        s === "Otros" && inputOtrosDetalle.value.trim() ? `Otros (${inputOtrosDetalle.value.trim()})` : s
-      ).join(' + ');
-
-      document.getElementById('proformaSubtitulo').textContent =
-        `Servicios (${seleccionados.length}): ${nombresMostrar} • Ingreso: ${horaIn || '--:--'} → Entrega: ${tiempo ? tiempo.textoEntrega : '--:--'}`;
-      document.getElementById('proformaDuracionBadge').textContent = `⏱ Total: ${prof.duracionTexto}`;
-
-      const tbody = document.getElementById('proformaItemsBody');
-      tbody.innerHTML = prof.items.map(it => `
-        <tr>
-          <td class="py-1.5 font-semibold">${it.cant}</td>
-          <td class="py-1.5">${it.desc}</td>
-          <td class="py-1.5 text-right">$${it.unit.toFixed(2)}</td>
-          <td class="py-1.5 text-right font-semibold">$${it.sub.toFixed(2)}</td>
-        </tr>
-      `).join('');
-
-      document.getElementById('profSubtotal').textContent = `$${prof.subtotal.toFixed(2)}`;
-      document.getElementById('profIva').textContent = `$${prof.iva.toFixed(2)}`;
-      document.getElementById('profTotal').textContent = `$${prof.total.toFixed(2)}`;
-      profBox.classList.remove('hidden');
     }
 
     checksServicios.forEach(ch => ch.addEventListener('change', () => {
       document.getElementById('errServicio').classList.add('hidden');
-      actualizarCotizadorEnVivo();
+      actualizarSeleccionServicios();
     }));
-    inputHoraIngreso.addEventListener('input', actualizarCotizadorEnVivo);
-    inputOtrosDetalle.addEventListener('input', actualizarCotizadorEnVivo);
 
     // --- VALIDACIONES ---
     const inputPlaca = document.getElementById('vehiculoPlaca');
@@ -1167,6 +1105,7 @@
 
     let ultimaCitaIndex = 0;
 
+    // --- ENVÍO DEL FORMULARIO DEL CLIENTE (SOLO AGENDAMIENTO PARA INSPECCIÓN, SIN COBRO ADELANTADO) ---
     document.getElementById('formAgendar').addEventListener('submit', function(e) {
       e.preventDefault();
 
@@ -1260,8 +1199,6 @@
       if (!valido) return;
 
       const alertaDesc = evaluarAlertaPreventiva();
-      const proforma = calcularProformaMultiple(seleccionados, textoOtros);
-      const tiempo = calcularEntrega(horaIngreso, proforma.duracionMin);
       const codigo = "SM-" + Math.floor(1000 + Math.random() * 9000);
 
       const especialidadTexto = seleccionados.map(s =>
@@ -1273,7 +1210,7 @@
         st.esp === primerServicio && !citas.some(c => c.bahia === st.id && c.estado !== "Finalizado")
       );
 
-      // Estado inicial: Esperando Aprobación de Proforma por parte del cliente
+      // Estado inicial: En Inspección Física (sin proforma inventada antes de revisar el carro)
       const nuevaCita = {
         codigo,
         nombre,
@@ -1286,13 +1223,12 @@
         especialidad: especialidadTexto,
         fecha,
         horaIngreso,
-        horaEntrega: tiempo.textoEntrega,
-        duracionTexto: proforma.duracionTexto,
-        proforma,
+        horaEntrega: "Tras evaluación física",
+        proforma: null,
         alerta: alertaDesc,
-        notas: notas || "Sin novedades adicionales",
+        notas: notas || "Pendiente de evaluación física en taller",
         bahia: bahiaLibre ? bahiaLibre.id : 0,
-        estado: "Esperando Aprobación",
+        estado: "En Inspección Física",
         notificadoListo: false,
         residuos: "Por registrar al finalizar servicio"
       };
@@ -1301,38 +1237,31 @@
       guardarCitas();
       ultimaCitaIndex = 0;
 
-      const linkAprobacionMovil = obtenerUrlClienteExclusiva(nuevaCita);
-      const listaRepuestosWA = proforma.items
-        .map(it => `  • (${it.cant}) ${it.desc}: $${it.sub.toFixed(2)}`)
-        .join('\n');
-
-      const waInternacional = "593" + whatsapp.substring(1);
-      const mensajeWA = encodeURIComponent(
-        `\u{1F9FE} *SANGO MOTOR'S — Proforma de Mantenimiento para Aprobación*\n` +
-        `\u{1F4CC} *Código:* ${codigo}\n` +
-        `\u{1F464} *Cliente:* ${nombre}\n` +
-        `\u{1F697} *Vehículo:* ${modelo} (${anio}) | *Placa:* ${placa}\n` +
-        `\u{1F6E0} *Servicios:* ${especialidadTexto}\n` +
-        `\u{1F552} *Ingreso:* ${horaIngreso} | *Entrega Estimada:* ${tiempo.textoEntrega}\n\n` +
-        `*DETALLE DE REPUESTOS Y MANO DE OBRA:*\n${listaRepuestosWA}\n` +
-        `  • Subtotal: $${proforma.subtotal.toFixed(2)} | IVA (15%): $${proforma.iva.toFixed(2)}\n` +
-        `\u{1F4B5} *TOTAL PROFORMA: $${proforma.total.toFixed(2)} USD*\n\n` +
-        `\u{1F447} *Ingresa a este enlace en tu celular para ACEPTAR o RECHAZAR la proforma y seguir el avance de tu vehículo:*\n${linkAprobacionMovil}`
+      // El cliente envía su solicitud de ingreso directo a TU WhatsApp (0998867578)
+      const mensajeAlTaller = encodeURIComponent(
+        `\u{1F697} *NUEVA CITA DE INGRESO — SANGO MOTOR'S*\n` +
+        `Hola Sebastián, agendé una revisión en el taller:\n\n` +
+        `\u{1F4CC} *Orden:* ${codigo}\n` +
+        `\u{1F464} *Cliente:* ${nombre} (${whatsapp})\n` +
+        `\u{1F698} *Vehículo:* ${modelo} (${anio}) | *Placa:* ${placa} | ${km.toLocaleString()} km\n` +
+        `\u{1F6E0} *Servicio solicitado:* ${especialidadTexto}\n` +
+        `\u{1F4C5} *Fecha/Hora Ingreso:* ${fecha} a las ${horaIngreso}\n` +
+        `\u{1F4DD} *Detalle reportado:* ${notas || 'Evaluación general'}`
       );
-      const urlWhatsapp = `https://wa.me/${waInternacional}?text=${mensajeWA}`;
+      const urlWhatsappTaller = `https://wa.me/${WHATSAPP_TALLER_INTL}?text=${mensajeAlTaller}`;
 
       document.getElementById('compCodigo').textContent = codigo;
       document.getElementById('compResumen').innerHTML =
-        `Proforma para <strong>${modelo} (${placa})</strong> lista por <strong class="text-emerald-400">$${proforma.total.toFixed(2)} USD</strong>.<br>` +
-        `Envíala al WhatsApp del cliente para que la <strong>acepte o rechace</strong> desde su celular y pueda seguir el avance en tiempo real.`;
-      document.getElementById('btnAbrirWhatsapp').href = urlWhatsapp;
+        `Tu cita para <strong>${modelo} (${placa})</strong> quedó agendada el <strong>${fecha} a las ${horaIngreso}</strong>.<br>` +
+        `Al ingresar al taller, revisaremos físicamente el vehículo y te enviaremos la <strong>proforma exacta a tu WhatsApp (${whatsapp})</strong> para que la apruebes antes de trabajar.`;
+      document.getElementById('btnAbrirWhatsapp').href = urlWhatsappTaller;
       document.getElementById('comprobanteCita').classList.remove('hidden');
 
-      window.open(urlWhatsapp, '_blank');
+      window.open(urlWhatsappTaller, '_blank');
     });
 
-    function verProformaUltima() {
-      verDocumento(ultimaCitaIndex, 'PROFORMA');
+    function verOrdenUltima() {
+      verDocumento(ultimaCitaIndex, 'OT');
     }
 
     // --- CONSULTA POR PLACA ---
@@ -1366,7 +1295,9 @@
             ? "bg-red-500/20 text-red-400 border-red-500/40"
             : "bg-sky-500/20 text-sky-400 border-sky-500/40";
 
-      const totalStr = encontrada.proforma ? `$${encontrada.proforma.total.toFixed(2)} USD` : "Por cotizar";
+      const totalStr = encontrada.proforma
+        ? `$${encontrada.proforma.total.toFixed(2)} USD`
+        : "Pendiente de inspección física";
 
       const bannerListo = encontrada.estado === "Finalizado"
         ? `<div class="p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-[11px]">
@@ -1384,11 +1315,10 @@
           </div>
           <p class="text-slate-400">Código: <strong class="text-slate-200">${encontrada.codigo}</strong></p>
           <p class="text-slate-400">Servicios: <strong class="text-slate-200">${encontrada.especialidad}</strong></p>
-          <p class="text-slate-400">Horario: <strong class="text-sky-400">Ingreso ${encontrada.horaIngreso || '10:30'} → Entrega ${encontrada.horaEntrega || '15:00'}</strong></p>
           <p class="text-slate-400">Estación: <strong class="text-orange-400">${encontrada.bahia ? 'Bahía ' + encontrada.bahia : 'Por asignar'}</strong></p>
-          <p class="text-slate-400">Total Proforma (IVA inc.): <strong class="text-emerald-400">${totalStr}</strong></p>
+          <p class="text-slate-400">Proforma: <strong class="text-emerald-400">${totalStr}</strong></p>
           <button type="button" onclick="verDocumento(${idx}, 'PROFORMA')" class="w-full mt-1 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-orange-400 font-bold border border-slate-700">
-            🧾 Ver Detalle de Prefactura
+            🧾 Ver Orden / Prefactura
           </button>
         </div>
       `;
@@ -1415,6 +1345,149 @@
       }
     }
 
+    // --- CONSTRUCTOR DE PROFORMA REAL TRAS INSPECCIÓN (JEFE DE TALLER) ---
+    let indiceProformaEditando = null;
+    let itemsBuilderActual = [];
+
+    function abrirConstructorProforma(idx) {
+      indiceProformaEditando = idx;
+      const c = citas[idx];
+      document.getElementById('builderSubtitulo').textContent =
+        `Orden ${c.codigo} • ${c.modelo} (${c.placa}) • Cliente: ${c.nombre} (${c.whatsapp}) • Reportado: "${c.notas}"`;
+      document.getElementById('builderTiempoEntrega').value =
+        c.horaEntrega && c.horaEntrega !== "Tras evaluación física" ? c.horaEntrega : "Hoy 16:00 (2h 30m)";
+
+      if (c.proforma && c.proforma.items && c.proforma.items.length > 0) {
+        itemsBuilderActual = c.proforma.items.map(it => ({ ...it }));
+      } else {
+        // Si es latonería o colisiones, sugiere trabajo puntual leve por defecto para no sobre-cotizar
+        const srv = c.especialidad.toLowerCase();
+        if (srv.includes('latoner') || srv.includes('colis')) {
+          itemsBuilderActual = PLANTILLAS_TALLER["Latonería Leve"].map(it => ({ ...it }));
+        } else if (PLANTILLAS_TALLER[c.serviciosLista[0]]) {
+          itemsBuilderActual = PLANTILLAS_TALLER[c.serviciosLista[0]].map(it => ({ ...it }));
+        } else {
+          itemsBuilderActual = [{ cant: 1, desc: `Trabajo puntual: ${c.especialidad}`, unit: 30.00 }];
+        }
+      }
+
+      renderTablaBuilder();
+      const modal = document.getElementById('modalConstructorProforma');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function cerrarConstructorProforma() {
+      const modal = document.getElementById('modalConstructorProforma');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function cargarPlantillaBuilder(nombrePlantilla) {
+      if (!PLANTILLAS_TALLER[nombrePlantilla]) return;
+      itemsBuilderActual = PLANTILLAS_TALLER[nombrePlantilla].map(it => ({ ...it }));
+      renderTablaBuilder();
+    }
+
+    function agregarFilaBuilder() {
+      itemsBuilderActual.push({ cant: 1, desc: "", unit: 0.00 });
+      renderTablaBuilder();
+    }
+
+    function eliminarFilaBuilder(i) {
+      itemsBuilderActual.splice(i, 1);
+      renderTablaBuilder();
+    }
+
+    function actualizarCampoBuilder(i, campo, valor) {
+      if (campo === 'cant') itemsBuilderActual[i].cant = parseFloat(valor) || 0;
+      if (campo === 'desc') itemsBuilderActual[i].desc = valor;
+      if (campo === 'unit') itemsBuilderActual[i].unit = parseFloat(valor) || 0;
+      recalcularTotalesBuilder();
+    }
+
+    function recalcularTotalesBuilder() {
+      let sub = 0;
+      itemsBuilderActual.forEach((it, idx) => {
+        const filaSub = (parseFloat(it.cant) || 0) * (parseFloat(it.unit) || 0);
+        sub += filaSub;
+        const celSub = document.getElementById(`builderRowSub_${idx}`);
+        if (celSub) celSub.textContent = `$${filaSub.toFixed(2)}`;
+      });
+      const iva = sub * 0.15;
+      const tot = sub + iva;
+      document.getElementById('builderSubtotal').textContent = `$${sub.toFixed(2)}`;
+      document.getElementById('builderIva').textContent = `$${iva.toFixed(2)}`;
+      document.getElementById('builderTotal').textContent = `$${tot.toFixed(2)}`;
+    }
+
+    function renderTablaBuilder() {
+      const tbody = document.getElementById('builderItemsBody');
+      tbody.innerHTML = itemsBuilderActual.map((it, i) => {
+        const sub = (parseFloat(it.cant) || 0) * (parseFloat(it.unit) || 0);
+        return `
+          <tr>
+            <td class="py-1.5 pr-1">
+              <input type="number" min="1" step="1" value="${it.cant}"
+                oninput="actualizarCampoBuilder(${i}, 'cant', this.value)"
+                class="w-full px-2 py-1 rounded input-dark text-xs text-center font-bold" />
+            </td>
+            <td class="py-1.5 pr-1">
+              <input type="text" value="${it.desc.replace(/"/g, '&quot;')}" placeholder="Ej: Desabollado puntual puerta izquierda..."
+                oninput="actualizarCampoBuilder(${i}, 'desc', this.value)"
+                class="w-full px-2 py-1 rounded input-dark text-xs" />
+            </td>
+            <td class="py-1.5 pr-1">
+              <input type="number" min="0" step="0.50" value="${it.unit}"
+                oninput="actualizarCampoBuilder(${i}, 'unit', this.value)"
+                class="w-full px-2 py-1 rounded input-dark text-xs text-right font-bold" />
+            </td>
+            <td id="builderRowSub_${i}" class="py-1.5 text-right font-bold text-slate-200">$${sub.toFixed(2)}</td>
+            <td class="py-1.5 text-center">
+              <button type="button" onclick="eliminarFilaBuilder(${i})" class="text-red-400 hover:text-red-300 font-bold px-1.5">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      recalcularTotalesBuilder();
+    }
+
+    function guardarYEnviarProformaCliente() {
+      if (indiceProformaEditando === null) return;
+      const itemsValidos = itemsBuilderActual.filter(it => it.desc.trim().length > 0 && it.cant > 0);
+      if (itemsValidos.length === 0) {
+        alert("Agrega al menos un rubro o trabajo en la proforma antes de enviarla.");
+        return;
+      }
+
+      const c = citas[indiceProformaEditando];
+      c.proforma = construirObjetoProforma(itemsValidos);
+      c.horaEntrega = document.getElementById('builderTiempoEntrega').value.trim() || "Hoy 16:00";
+      c.estado = "Proforma Lista (Por Aprobar)";
+      guardarCitas();
+      cerrarConstructorProforma();
+      renderAdmin();
+
+      // Abre WhatsApp hacia el celular del cliente con la proforma real y el enlace para aceptar/rechazar
+      const linkMovilCliente = obtenerUrlClienteExclusiva(c);
+      const listaItemsWA = c.proforma.items
+        .map(it => `  • (${it.cant}) ${it.desc}: $${it.sub.toFixed(2)}`)
+        .join('\n');
+
+      const waClienteIntl = "593" + c.whatsapp.substring(1);
+      const msg = encodeURIComponent(
+        `\u{1F9FE} *PROFORMA REAL TRAS INSPECCIÓN — SANGO MOTOR'S*\n` +
+        `Hola *${c.nombre}*, ya revisamos físicamente tu *${c.modelo} (${c.placa})*.\n` +
+        `\u{1F4CC} *Orden:* ${c.codigo}\n` +
+        `\u{1F552} *Entrega estimada al aprobar:* ${c.horaEntrega}\n\n` +
+        `*DETALLE EXACTO DE TRABAJOS Y REPUESTOS:*\n${listaItemsWA}\n` +
+        `  • Subtotal: $${c.proforma.subtotal.toFixed(2)} | IVA (15%): $${c.proforma.iva.toFixed(2)}\n` +
+        `\u{1F4B5} *TOTAL PROFORMA: $${c.proforma.total.toFixed(2)} USD*\n\n` +
+        `\u{1F447} *Ingresa a este enlace en tu celular para ACEPTAR o RECHAZAR la proforma y ver el avance en vivo:*\n${linkMovilCliente}`
+      );
+      window.open(`https://wa.me/${waClienteIntl}?text=${msg}`, '_blank');
+    }
+
     // --- NOTIFICACIÓN WHATSAPP DE VEHÍCULO LISTO ---
     function generarUrlNotificacionListo(c) {
       const linkRastreoMovil = obtenerUrlClienteExclusiva(c);
@@ -1423,12 +1496,12 @@
 
       const msg = encodeURIComponent(
         `\u{2705} *¡TU VEHÍCULO ESTÁ LISTO! — SANGO MOTOR'S*\n\n` +
-        `Hola *${c.nombre}*, te informamos que los trabajos de *${c.especialidad}* en tu vehículo *${c.modelo} (${c.placa})* han sido *FINALIZADOS* a las *${horaActual}*.\n\n` +
+        `Hola *${c.nombre}*, te informamos que los trabajos en tu vehículo *${c.modelo} (${c.placa})* han sido *FINALIZADOS* a las *${horaActual}*.\n\n` +
         `\u{1F4CC} *Orden:* ${c.codigo}\n` +
         `\u{1F331} *Control Ambiental:* Gases verificados bajo norma NTE INEN 2204 y residuos peligrosos segregados.\n` +
         `\u{1F4B5} *Total Prefactura (IVA 15% inc.):* ${totalTxt} USD\n\n` +
         `\u{1F4F1} *Abre tu tarjeta de retiro desde tu celular aquí:*\n${linkRastreoMovil}\n\n` +
-        `¡Ya puedes acercarte a retirar tu vehículo en Sango Motor's!`
+        `¡Ya puedes acercarte a retirar tu vehículo en Sango Motor's! (Contacto: ${WHATSAPP_TALLER_LOCAL})`
       );
       return `https://wa.me/593${c.whatsapp.substring(1)}?text=${msg}`;
     }
@@ -1437,7 +1510,7 @@
       const c = citas[idx];
       c.estado = "Finalizado";
       c.notificadoListo = true;
-      c.residuos = "Aceite usado segregado, filtros reemplazados y verificación de gases NTE INEN 2204 aprobada.";
+      c.residuos = "Residuos segregados y control ambiental NTE INEN 2204 aprobado.";
       guardarCitas();
 
       const waUrl = generarUrlNotificacionListo(c);
@@ -1475,23 +1548,21 @@
       const tbody = document.getElementById('tablaCitasBody');
       tbody.innerHTML = citas.map((c, idx) => {
         const linkRastreoAdmin = obtenerUrlClienteExclusiva(c);
-        const totalTxt = c.proforma ? `$${c.proforma.total.toFixed(2)}` : "$0.00";
+        const tieneProf = c.proforma && c.proforma.items && c.proforma.items.length > 0;
+        const totalTxt = tieneProf ? `$${c.proforma.total.toFixed(2)} USD` : "Sin cotizar aún";
+
         const waLink = c.estado === "Finalizado"
           ? generarUrlNotificacionListo(c)
-          : c.estado === "Esperando Aprobación"
-            ? `https://wa.me/593${c.whatsapp.substring(1)}?text=${encodeURIComponent(
-                `\u{1F9FE} Hola ${c.nombre}, desde *Sango Motor's* te enviamos la proforma de *${c.especialidad}* para tu *${c.modelo} (${c.placa})* por *${totalTxt} USD*.\n\u{1F447} Acéptala o recházala en tu celular aquí para iniciar el trabajo:\n${linkRastreoAdmin}`
-              )}`
-            : `https://wa.me/593${c.whatsapp.substring(1)}?text=${encodeURIComponent(
-                `\u{1F527} Hola ${c.nombre}, tu vehículo *${c.modelo} (${c.placa})* está en estado: *${c.estado}*.\n\u{1F552} Entrega estimada: *${c.horaEntrega || '15:00'}*\n\u{1F4F1} Sigue el avance en tu celular aquí:\n${linkRastreoAdmin}`
-              )}`;
+          : `https://wa.me/593${c.whatsapp.substring(1)}?text=${encodeURIComponent(
+              `\u{1F527} Hola ${c.nombre}, desde *Sango Motor's* te informamos que tu *${c.modelo} (${c.placa})* está en estado: *${c.estado}*.\n\u{1F4F1} Revisa tu orden en tu celular aquí:\n${linkRastreoAdmin}`
+            )}`;
 
         return `
           <tr class="hover:bg-slate-900/60">
             <td class="py-3 px-2">
               <div class="font-bold text-orange-400">${c.codigo}</div>
-              <div class="text-slate-400">${c.fecha}</div>
-              <div class="text-[11px] text-sky-400 font-semibold">🕒 ${c.horaIngreso || '10:30'} → ${c.horaEntrega || '15:00'}</div>
+              <div class="text-slate-400">${c.fecha} • ${c.horaIngreso}</div>
+              <div class="text-[11px] text-sky-400 font-semibold">Entrega: ${c.horaEntrega}</div>
             </td>
             <td class="py-3 px-2">
               <div class="font-semibold text-white">${c.nombre}</div>
@@ -1501,9 +1572,14 @@
               <div class="font-bold text-white">${c.placa}</div>
               <div class="text-slate-400">${c.modelo} (${c.anio}) • ${Number(c.km).toLocaleString()} km</div>
             </td>
-            <td class="py-3 px-2 max-w-[220px]">
+            <td class="py-3 px-2 max-w-[240px] space-y-1.5">
               <div class="text-slate-200 font-semibold">${c.especialidad}</div>
-              <div class="text-emerald-400 font-bold">Proforma: ${totalTxt} USD</div>
+              <div class="text-[11px] text-slate-400 italic">"${c.notas}"</div>
+              <div class="${tieneProf ? 'text-emerald-400' : 'text-amber-400'} font-bold">${totalTxt}</div>
+              <button onclick="abrirConstructorProforma(${idx})"
+                class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] shadow">
+                🧾 ${tieneProf ? 'Editar / Reenviar Proforma' : 'Armar Proforma Real'}
+              </button>
             </td>
             <td class="py-3 px-2">
               <select onchange="cambiarBahia(${idx}, this.value)" class="input-dark rounded-lg px-2 py-1 text-xs">
@@ -1513,7 +1589,8 @@
             </td>
             <td class="py-3 px-2 space-y-1">
               <select onchange="cambiarEstado(${idx}, this.value)" class="input-dark rounded-lg px-2 py-1 text-xs font-bold w-full">
-                <option value="Esperando Aprobación" ${c.estado === 'Esperando Aprobación' ? 'selected' : ''}>Esperando Aprobación</option>
+                <option value="En Inspección Física" ${c.estado === 'En Inspección Física' ? 'selected' : ''}>En Inspección Física</option>
+                <option value="Proforma Lista (Por Aprobar)" ${c.estado === 'Proforma Lista (Por Aprobar)' ? 'selected' : ''}>Proforma Lista (Por Aprobar)</option>
                 <option value="Aprobado por Cliente" ${c.estado === 'Aprobado por Cliente' ? 'selected' : ''}>Aprobado por Cliente</option>
                 <option value="Rechazado por Cliente" ${c.estado === 'Rechazado por Cliente' ? 'selected' : ''}>Rechazado por Cliente</option>
                 <option value="En Proceso" ${c.estado === 'En Proceso' ? 'selected' : ''}>En Proceso (En Bahía)</option>
@@ -1556,13 +1633,13 @@
     // --- MODAL UNIFICADO DE PREFACTURA / PROFORMA Y ORDEN DE TRABAJO ---
     function verDocumento(idx, tipo) {
       const c = citas[idx];
-      const prof = c.proforma || calcularProformaMultiple([c.especialidad]);
+      const prof = c.proforma;
       document.getElementById('docTitulo').textContent = tipo === 'PROFORMA'
-        ? "SANGO MOTOR'S — PREFACTURA / PROFORMA DE MANTENIMIENTO"
-        : "SANGO MOTOR'S — ORDEN DE TRABAJO TÉCNICA";
+        ? "SANGO MOTOR'S — PREFACTURA / PROFORMA TRAS INSPECCIÓN"
+        : "SANGO MOTOR'S — ORDEN DE RECEPCIÓN Y TRABAJO TÉCNICO";
       document.getElementById('docCodigoBadge').textContent = c.codigo;
 
-      const filasRepuestos = prof ? prof.items.map(it => `
+      const filasRepuestos = (prof && prof.items && prof.items.length > 0) ? prof.items.map(it => `
         <tr class="border-b border-slate-800">
           <td class="py-1.5 font-semibold">${it.cant}</td>
           <td class="py-1.5">${it.desc}</td>
@@ -1574,23 +1651,23 @@
       document.getElementById('docContenido').innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-800/60 p-3.5 rounded-xl border border-slate-700">
           <div><span class="text-slate-400">Propietario:</span> <strong>${c.nombre}</strong></div>
-          <div><span class="text-slate-400">WhatsApp:</span> <strong>${c.whatsapp}</strong></div>
+          <div><span class="text-slate-400">WhatsApp Cliente:</span> <strong>${c.whatsapp}</strong></div>
           <div><span class="text-slate-400">Vehículo:</span> <strong>${c.modelo} (${c.anio})</strong></div>
           <div><span class="text-slate-400">Placa:</span> <strong>${c.placa}</strong></div>
           <div><span class="text-slate-400">Kilometraje:</span> <strong>${Number(c.km).toLocaleString()} km</strong></div>
           <div><span class="text-slate-400">Estación:</span> <strong>${c.bahia ? 'Bahía ' + c.bahia : 'Por asignar'}</strong></div>
-          <div><span class="text-slate-400">Hora Ingreso:</span> <strong>${c.fecha} • ${c.horaIngreso || '10:30'}</strong></div>
-          <div><span class="text-slate-400">Entrega Estimada:</span> <strong class="text-sky-400">${c.horaEntrega || '15:00'} (${c.duracionTexto || '4.5 hrs'})</strong></div>
+          <div><span class="text-slate-400">Ingreso:</span> <strong>${c.fecha} • ${c.horaIngreso}</strong></div>
+          <div><span class="text-slate-400">Entrega Estimada:</span> <strong class="text-sky-400">${c.horaEntrega}</strong></div>
         </div>
 
-        ${prof ? `
+        ${(prof && prof.items && prof.items.length > 0) ? `
         <div class="rounded-xl border border-slate-700 p-3.5 space-y-2 overflow-x-auto">
-          <div class="font-bold text-orange-400 uppercase">Detalle de Repuestos Cotidianos y Mano de Obra (${c.especialidad})</div>
+          <div class="font-bold text-orange-400 uppercase">Detalle Exacto de Trabajos y Repuestos Autorizados</div>
           <table class="w-full text-left text-xs min-w-[400px]">
             <thead>
               <tr class="border-b border-slate-700 text-slate-400">
                 <th class="py-1">Cant.</th>
-                <th class="py-1">Descripción del Repuesto / Servicio</th>
+                <th class="py-1">Descripción del Trabajo / Repuesto</th>
                 <th class="py-1 text-right">V. Unit.</th>
                 <th class="py-1 text-right">Total</th>
               </tr>
@@ -1600,15 +1677,19 @@
           <div class="text-right space-y-0.5 pt-2 border-t border-slate-700">
             <div>Subtotal: <strong>$${prof.subtotal.toFixed(2)}</strong></div>
             <div>IVA (15%): <strong>$${prof.iva.toFixed(2)}</strong></div>
-            <div class="text-sm font-extrabold text-emerald-400">TOTAL A PAGAR ESTIMADO: $${prof.total.toFixed(2)} USD</div>
+            <div class="text-sm font-extrabold text-emerald-400">TOTAL PROFORMA: $${prof.total.toFixed(2)} USD</div>
           </div>
         </div>
-        ` : ''}
+        ` : `
+        <div class="p-3.5 rounded-xl border border-amber-500/40 bg-amber-950/20 text-amber-200">
+          ⏳ <strong>Vehículo en fase de inspección física:</strong> La proforma se emitirá una vez evaluado el daño o requerimiento real en estación.
+        </div>
+        `}
 
         <div class="p-3 rounded-xl border border-slate-700 space-y-1">
           <p><strong>Protocolo Preventivo:</strong> ${c.alerta}</p>
-          <p><strong>Observaciones del Cliente:</strong> ${c.notas}</p>
-          <p><strong>Gestión Ambiental y Residuos Peligrosos:</strong> ${c.residuos}</p>
+          <p><strong>Detalle Reportado:</strong> ${c.notas}</p>
+          <p><strong>Gestión Ambiental (NTE INEN 2204):</strong> ${c.residuos}</p>
           <p><strong>Estado Actual:</strong> ${c.estado}</p>
         </div>
       `;
@@ -1627,9 +1708,6 @@
     function cargarDemo() {
       const placasDemo = ["GSK-7412", "PCQ-9034", "XBA-2156", "IBA-6789"];
       const placaRand = placasDemo[Math.floor(Math.random() * placasDemo.length)];
-      const srvs = ["Mecánica Rápida", "Frenos y Suspensión"];
-      const profDemo = calcularProformaMultiple(srvs);
-      const tiempoDemo = calcularEntrega("10:30", profDemo.duracionMin);
 
       citas.unshift({
         codigo: "SM-" + Math.floor(1000 + Math.random() * 9000),
@@ -1639,17 +1717,16 @@
         modelo: "Kia Sportage",
         anio: 2020,
         km: 30000,
-        serviciosLista: srvs,
-        especialidad: "Mecánica Rápida + Frenos y Suspensión",
+        serviciosLista: ["Latonería y Pintura"],
+        especialidad: "Latonería y Pintura",
         fecha: hoyISO,
-        horaIngreso: "10:30",
-        horaEntrega: tiempoDemo.textoEntrega,
-        duracionTexto: profDemo.duracionTexto,
-        proforma: profDemo,
-        alerta: "ABC Preventivo + Frenos (30,000 km)",
-        notas: "Cambio de aceite sintético y revisión de pastillas",
-        bahia: 1,
-        estado: "Esperando Aprobación",
+        horaIngreso: "11:00",
+        horaEntrega: "Tras evaluación física",
+        proforma: null,
+        alerta: "Inspección Preventiva (30,000 km)",
+        notas: "Pequeño hundido en guardafango trasero, evaluar si requiere solo desabollado",
+        bahia: 9,
+        estado: "En Inspección Física",
         notificadoListo: false,
         residuos: "Por registrar al finalizar servicio"
       });
@@ -1677,10 +1754,10 @@
           placa: placaUp,
           modelo: params.get('mod') || (localMatch ? `${localMatch.modelo} (${localMatch.anio})` : 'Vehículo Registrado'),
           especialidad: params.get('srv') || (localMatch ? localMatch.especialidad : 'Mantenimiento Automotriz'),
-          estado: params.get('est') || (localMatch ? localMatch.estado : 'Esperando Aprobación'),
+          estado: params.get('est') || (localMatch ? localMatch.estado : 'En Inspección Física'),
           bahia: params.get('bahia') || (localMatch && localMatch.bahia ? `Bahía ${localMatch.bahia}` : 'En estación'),
           horaIngreso: params.get('ing') || (localMatch ? localMatch.horaIngreso : '10:30'),
-          horaEntrega: params.get('ent') || (localMatch ? localMatch.horaEntrega : '15:00'),
+          horaEntrega: params.get('ent') || (localMatch ? localMatch.horaEntrega : 'Tras evaluación física'),
           subtotal: params.get('sub') || (localMatch && localMatch.proforma ? localMatch.proforma.subtotal.toFixed(2) : '0.00'),
           iva: params.get('iva') || (localMatch && localMatch.proforma ? localMatch.proforma.iva.toFixed(2) : '0.00'),
           total: params.get('tot') || (localMatch && localMatch.proforma ? localMatch.proforma.total.toFixed(2) : '0.00'),

@@ -646,15 +646,14 @@
       { id: 9, nombre: "Bahía 9", esp: "Latonería y Pintura", env: "Cabina filtrada de vapores COV" }
     ];
 
-    // --- LINK CORTO Y LIMPIO PARA EL CLIENTE ---
+    // --- LINK CORTO DE ESTADO EN VIVO PARA EL CLIENTE ---
     function obtenerUrlClienteExclusiva(c) {
       const baseUrl = window.location.href.split('?')[0].split('#')[0];
       const urlBaseLimpia = baseUrl.startsWith('http')
         ? baseUrl
         : 'https://sebassangoquiza10-glitch.github.io/sango-motors/';
 
-      // Link ultra-corto y limpio (sin cadenas eternas)
-      return `${urlBaseLimpia}?placa=${encodeURIComponent(c.placa)}&orden=${encodeURIComponent(c.codigo)}`;
+      return `${urlBaseLimpia}?vista=cliente&placa=${encodeURIComponent(c.placa)}&cod=${encodeURIComponent(c.codigo)}`;
     }
 
     const hoyLocalObj = new Date();
@@ -1176,30 +1175,43 @@
       guardarCitas();
       ultimaCitaIndex = 0;
 
-      const linkClienteCita = obtenerUrlClienteExclusiva(nuevaCita);
+      const linkEstadoVehiculo = obtenerUrlClienteExclusiva(nuevaCita);
       const waClienteCitaIntl = "593" + whatsapp.substring(1);
       const tiempoCitaStr = estCosto.tiempoCorto || "Por definir en taller";
 
-      // 1) Mensaje ejecutivo y limpio DIRECTO al WhatsApp del Taller (0998867578)
+      // Link 2A: Para que el Taller notifique y confirme al Cliente con 1 toque (corto)
+      const msgConfirmarAlCliente = encodeURIComponent(
+        `*SANGO MOTOR'S | CITA CONFIRMADA ${codigo}*\n` +
+        `Hola *${nombre}*, tu turno para *${modelo} (${placa})* esta confirmado el *${fecha}* a las *${horaIngreso}*.\n` +
+        `*Estado en vivo:* ${linkEstadoVehiculo}`
+      );
+      const linkConfirmacionNotif = `https://wa.me/${waClienteCitaIntl}?text=${msgConfirmarAlCliente}`;
+
+      // Link 2B: Para que el Cliente confirme su asistencia al Taller con 1 toque (corto)
+      const msgClienteConfirma = encodeURIComponent(
+        `CONFIRMO CITA ${codigo} | Placa ${placa} | ${fecha} ${horaIngreso}`
+      );
+      const linkClienteConfirma = `https://wa.me/${WHATSAPP_TALLER_INTL}?text=${msgClienteConfirma}`;
+
+      // 1) Mensaje DIRECTO al WhatsApp del Taller (0998867578) con LOS DOS LINKS cortos
       const mensajeAlTaller = encodeURIComponent(
         `*SANGO MOTOR'S | NUEVA CITA WEB*\n` +
         `----------------------------------\n` +
         `*Orden:* ${codigo}\n` +
-        `*Cliente:* ${nombre}\n` +
-        `*WhatsApp:* ${whatsapp}\n` +
+        `*Cliente:* ${nombre} (${whatsapp})\n` +
         `*Vehiculo:* ${modelo} (${anio}) - ${tipoVehiculo}\n` +
         `*Placa:* ${placa} | *Km:* ${km.toLocaleString()} km\n` +
         `*Servicio:* ${especialidadTexto}\n` +
-        `*Tiempo Est.:* ${tiempoCitaStr}\n` +
-        `*Costo Ref.:* ${estCosto.texto}\n` +
+        `*Tiempo Est.:* ${tiempoCitaStr} | *Costo Ref.:* ${estCosto.texto}\n` +
         `*Fecha y Hora:* ${fecha} | ${horaIngreso}\n` +
         `*Detalle:* ${notas || 'Revision fisica en taller'}\n` +
         `----------------------------------\n` +
-        `*Rastreo del Cliente:*\n${linkClienteCita}`
+        `1. *Estado del vehiculo:*\n${linkEstadoVehiculo}\n\n` +
+        `2. *Confirmar y notificar al cliente:*\n${linkConfirmacionNotif}`
       );
       const urlWhatsappTaller = `https://wa.me/${WHATSAPP_TALLER_INTL}?text=${mensajeAlTaller}`;
 
-      // 2) Mensaje corto y directo para el Cliente (con link limpio para consultar su placa)
+      // 2) Mensaje para el WhatsApp del Cliente con LOS DOS LINKS cortos
       const mensajeAlCliente = encodeURIComponent(
         `*SANGO MOTOR'S | PASE DE CITA ${codigo}*\n\n` +
         `Hola *${nombre}*, tu turno fue registrado:\n` +
@@ -1208,8 +1220,8 @@
         `- *Tiempo Aprox.:* ${tiempoCitaStr}\n` +
         `- *Costo Ref.:* ${estCosto.texto}\n` +
         `- *Fecha y Hora:* ${fecha} a las ${horaIngreso}\n\n` +
-        `*Consulta tu estado en vivo aqui:*\n${linkClienteCita}\n\n` +
-        `Responde *CONFIRMO* para asegurar tu bahia en el taller.`
+        `1. *Estado de tu vehiculo en vivo:*\n${linkEstadoVehiculo}\n\n` +
+        `2. *Toca aqui para confirmar asistencia:*\n${linkClienteConfirma}`
       );
       const urlWhatsappCliente = `https://wa.me/${waClienteCitaIntl}?text=${mensajeAlCliente}`;
 
